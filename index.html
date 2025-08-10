@@ -1,1604 +1,478 @@
-
-
-<!DOCTYPE html>
-<html lang="id">
+﻿<!doctype html>
+<html lang="id-ID">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Misi Keren: Menaklukkan Perpustakaan dengan 4 Kekuatan Super!</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Comic+Neue:wght@400;700&display=swap');
-        
-        body {
-            font-family: 'Comic Neue', cursive;
+  <meta charset="utf-8">
+  <!-- Created using Storyline 360 x64 - http://www.articulate.com  -->
+  <!-- version: 3.102.35072.0 -->
+  <title>Digital Storytelling</title>
+  <meta http-equiv="x-ua-compatible" content="IE=edge"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no,shrink-to-fit=no,minimal-ui"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <style>
+    html, body { height: 100%; padding: 0; margin: 0 }
+    #app { height: 100%; width: 100%; }
+  </style>
+
+  <script>
+    window.DS = {};
+    window.globals = {
+      DATA_PATH_BASE: '',
+      HAS_FRAME: true,
+      HAS_SLIDE: true,
+
+      lmsPresent: false,
+      tinCanPresent: false,
+      cmi5Present: false,
+      aoSupport: false,
+      scale: 'Scaled',
+      captureRc: false,
+      browserSize: 'optimal',
+      bgColor: '#FFFFFF',
+      features: 'DropInBase,MultipleQuizTracking,PlayerSizeOption',
+      themeName: 'unified',
+      preloaderColor: '#8C8C8C',
+      suppressAnalytics: false,
+      productChannel: 'stable',
+      publishSource: 'storyline',
+      aid: 'aid|f8f76435-4a7f-59a1-b41e-d81fa8c012bc',
+      cid: '575113d3-4a4c-4643-bb81-a560ab4448b1',
+      playerVersion: '3.102.35072.0',
+      publishTimestamp: '2025-07-31T14:17:26.5694602Z',
+      maxIosVideoElements: 10,
+      connectionSettings: { message: 'Anda%20sedang%20luring.%20Mencoba%20menyambungkan%20kembali...', useDarkTheme: true, mode: 'disabled' },
+      hasFeature: function(feature) {
+        return this.features.split(',').includes(feature);
+      },
+      
+      parseParams: function(qs) {
+        if (window.globals.parsedParams != null) {
+          return window.globals.parsedParams;
         }
-        
-        .hero-gradient {
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        qs = (qs || window.location.search.substr(1)).split('+').join(' ');
+        var params = {},
+            tokens,
+            re = /[?&]?([^=]+)=([^&]*)/g;
+
+        while (tokens = re.exec(qs)) {
+          params[decodeURIComponent(tokens[1]).trim()] =
+            decodeURIComponent(tokens[2]).trim();
         }
-        
-        .power-card {
-            transition: all 0.3s ease;
-            cursor: pointer;
+        window.globals.parsedParams = params;
+        return params;
+      }
+
+    };
+
+    if (window.flagsUnderTest != null) {
+      window.globals.features = window.flagsUnderTest.reduce((accum, feature) => {
+        if (!accum.includes(feature)) {
+          accum.push(feature);
         }
-        
-        .power-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
-        }
-        
-        .book-item {
-            transition: all 0.3s ease;
-            cursor: grab;
-        }
-        
-        .book-item:hover {
-            transform: scale(1.05);
-        }
-        
-        .book-item.dragging {
-            opacity: 0.5;
-            transform: rotate(5deg);
-        }
-        
-        .drop-zone {
-            transition: all 0.3s ease;
-            border: 3px dashed #cbd5e0;
-        }
-        
-        .drop-zone.drag-over {
-            border-color: #4299e1;
-            background-color: #ebf8ff;
-        }
-        
-        .step-active {
-            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
-        }
-        
-        .celebration {
-            animation: bounce 0.6s ease-in-out;
-        }
-        
-        @keyframes bounce {
-            0%, 20%, 53%, 80%, 100% { transform: translateY(0); }
-            40%, 43% { transform: translateY(-20px); }
-            70% { transform: translateY(-10px); }
-            90% { transform: translateY(-5px); }
-        }
-        
-        .pulse {
-            animation: pulse 2s infinite;
-        }
-        
-        @keyframes pulse {
-            0% { transform: scale(1); }
-            50% { transform: scale(1.05); }
-            100% { transform: scale(1); }
-        }
-    </style>
+        return accum;
+      }, window.globals.features.split(',')).join();
+    }
+  </script>
+  <script>
+    var isIe11 = ('ActiveXObject' in window || window.MSBlobBuilder != null)
+      && window.msCrypto != null && !window.ActiveXObject;
+    if (isIe11) {
+      window.globals.unsupportedBrowser = true;
+      document.write(atob('PHN0eWxlPg0KICBAZm9udC1mYWNlIHsNCiAgICBmb250LWZhbWlseTogIk9wZW4gU2FucyBGdWxsIjsNCiAgICBmb250LXN0eWxlOiBub3JtYWw7DQogICAgZm9udC13ZWlnaHQ6IDQwMDsNCiAgICBzcmM6IHVybCgiLi9odG1sNS9saWIvc3R5bGVzaGVldHMvbW9iaWxlLWZvbnRzL29wZW4tc2Fucy1yZWd1bGFyLndvZmYiKSBmb3JtYXQoIndvZmYiKTsNCiAgfQ0KDQogICogew0KICAgIG1hcmdpbjogMDsNCiAgICBwYWRkaW5nOiAwOw0KICB9DQoNCiAgYm9keSwNCiAgaHRtbCB7DQogICAgYmFja2dyb3VuZDogYmxhY2s7DQogICAgY29sb3I6IHdoaXRlOw0KICAgIGZvbnQtZmFtaWx5OiAiT3BlbiBTYW5zIEZ1bGwiLCBzYW5zLXNlcmlmOw0KICAgIGZvbnQtc2l6ZTogMTZweDsNCiAgICBoZWlnaHQ6IDEwMCU7DQogICAgdGV4dC1hbGlnbjogY2VudGVyOw0KICAgIG92ZXJmbG93OiBoaWRkZW47DQogIH0NCg0KICAuc2xpZGUtbG9hZGVyIHsNCiAgICBkaXNwbGF5OiBub25lOw0KICB9DQoNCiAgLm1vYmlsZS1zdGFydC1jb3Vyc2UtdGl0bGUgew0KICAgIGZvbnQtc2l6ZTogMjlweDsNCiAgICBwYWRkaW5nLWJvdHRvbTogMzMuNzVweDsNCiAgICBwYWRkaW5nLXRvcDogMzMuNzVweDsNCiAgICB0ZXh0LXNoYWRvdzogNHB4IDRweCAyNXB4IHJnYigwLCAwLCAwLCAuMyk7DQogICAgY29sb3I6ICNlOGU4ZTg7DQogICAgei1pbmRleDogOTk5Ow0KICB9DQoNCiAgcCB7DQogICAgZm9udC1zaXplOiAxLjFlbTsNCiAgfQ0KDQogIHNwYW4gew0KICAgIGhlaWdodDogMTAwJTsNCiAgICB2ZXJ0aWNhbC1hbGlnbjogbWlkZGxlOw0KICAgIGRpc3BsYXk6IGlubGluZS1ibG9jazsNCiAgfQ0KDQogIC5jb250ZW50IHsNCiAgICBiYWNrZ3JvdW5kOiAjMDAwOw0KICAgIHRleHQtYWxpZ246IGxlZnQ7DQogICAgZm9udC1zaXplOiAxNXB4Ow0KICAgIGNvbG9yOiAjYWFhOw0KICAgIHdpZHRoOiA4MCU7DQogICAgbWF4LXdpZHRoOiA1MzVweDsNCiAgICB2ZXJ0aWNhbC1hbGlnbjogbWlkZGxlOw0KICAgIGRpc3BsYXk6IGlubGluZS1ibG9jazsNCiAgfQ0KDQogIC5idG4tY29udGFpbiB7DQogICAgcG9zaXRpb246IHJlbGF0aXZlOw0KICAgIG1hcmdpbi10b3A6IDNlbTsNCiAgICB0ZXh0LWFsaWduOiBjZW50ZXI7DQogIH0NCg0KICAuaWUxMS13YXJuIHAgYSB7DQogICAgY29sb3I6ICM1ZGIwZmYgIWltcG9ydGFudDsNCiAgICB0ZXh0LWRlY29yYXRpb246IHVuZGVybGluZSAhaW1wb3J0YW50Ow0KICB9DQoNCiAgYS5sZWFybiB7DQogICAgcG9zaXRpb246IHJlbGF0aXZlOw0KICAgIGZsb2F0OiBsZWZ0Ow0KICAgIG1hcmdpbi1yaWdodDogMmVtOw0KICAgIGRpc3BsYXk6IGlubGluZS1ibG9jazsNCiAgICBib3JkZXI6IDFweCBzb2xpZCB3aGl0ZTsNCiAgICBjb2xvcjogYmxhY2sgIWltcG9ydGFudDsNCiAgICB0ZXh0LWRlY29yYXRpb246IG5vbmU7DQogICAgcGFkZGluZzogLjVlbTsNCiAgICBwYWRkaW5nOiAxOHB4Ow0KICAgIHBhZGRpbmctbGVmdDogNTBweDsNCiAgICBwYWRkaW5nLXJpZ2h0OiAzMHB4Ow0KICAgIGJhY2tncm91bmQ6ICNmZmY7DQogICAgYm9yZGVyLXJhZGl1czogNDBweDsNCiAgICBjdXJzb3I6IHBvaW50ZXI7DQogIH0NCg0KICBhLmxlYXJuOmFmdGVyIHsNCiAgICBjb250ZW50OiAiIjsNCiAgICBwb3NpdGlvbjogYWJzb2x1dGU7DQogICAgcG9pbnRlci1ldmVudHM6IG5vbmU7DQogICAgbGVmdDogMjBweDsNCiAgICB0b3A6IDUwJTsNCiAgICB0cmFuc2Zvcm06IHRyYW5zbGF0ZVkoLTUwJSk7DQogICAgd2lkdGg6IDA7DQogICAgaGVpZ2h0OiAwOw0KICAgIGJvcmRlci1zdHlsZTogc29saWQ7DQogICAgYm9yZGVyLXdpZHRoOiA5cHggMCA5cHggMTVweDsNCiAgICBib3JkZXItY29sb3I6IHRyYW5zcGFyZW50IHRyYW5zcGFyZW50IHRyYW5zcGFyZW50ICM2ZTZlNmU7DQogICAgY2xlYXI6IGJvdGg7DQogIH0NCg0KICAuaWUxMS13YXJuIHsNCiAgICBwb3NpdGlvbjogZml4ZWQ7DQogICAgd2lkdGg6IDEwMCU7DQogICAgaGVpZ2h0OiAxMDAlOw0KICAgIGJhY2tncm91bmQ6IGJsYWNrOw0KICB9DQo8L3N0eWxlPg0KDQo8ZGl2IGNsYXNzPSJpZTExLXdhcm4iPg0KICA8c3Bhbj48L3NwYW4+DQogIDxkaXYgY2xhc3M9ImNvbnRlbnQiPg0KICAgIDxkaXYgY2xhc3M9Im1vYmlsZS1zdGFydC1jb3Vyc2UtdGl0bGUiPkVuZCBvZiBTdXBwb3J0IGZvciBJbnRlcm5ldCBFeHBsb3JlciAxMTwvZGl2Pg0KICAgIDxwPkZvbGxvd2luZyBNaWNyb3NvZnQncyBsZWFkLCB3ZSBlbmRlZCBzdXBwb3J0IGZvciBJbnRlcm5ldCBFeHBsb3JlciAxMSAoSUUxMSkuDQogICAgICBBcyBvZiBKdWx5IDIwMjIsIHlvdSBjYW4gbm8gbG9uZ2VyIHZpZXcgUmlzZSAzNjAsIFN0b3J5bGluZSAzNjAsIG9yIFN0dWRpbyAzNjANCiAgICAgIGNvdXJzZXMgaW4gSUUxMS4gVXNlIHRoZSBsYXRlc3QgdmVyc2lvbiBvZiBhIHN1cHBvcnRlZCBicm93c2VyIC0NCiAgICAgIDxhIGhyZWY9Imh0dHBzOi8vd3d3Lmdvb2dsZS5jb20vY2hyb21lL2Rvd25sb2Fkcy8iIHRhcmdldD0iX2JsYW5rIj5Hb29nbGUgQ2hyb21lPC9hPiwNCiAgICAgIDxhIGhyZWY9Imh0dHBzOi8vd3d3Lm1pY3Jvc29mdC5jb20vZW4tdXMvZWRnZSIgdGFyZ2V0PSJfYmxhbmsiPk1pY3Jvc29mdCBFZGdlPC9hPiwNCiAgICAgIG9yDQogICAgICA8YSBocmVmPSJodHRwczovL3d3dy5tb3ppbGxhLm9yZy9lbi1VUy9maXJlZm94L25ldy8iIHRhcmdldD0iX2JsYW5rIj5Nb3ppbGxhIEZpcmVmb3g8L2E+Lg0KICAgIDwvcD4NCiAgICA8ZGl2IGNsYXNzPSJidG4tY29udGFpbiI+DQogICAgICA8YSBjbGFzcz0ibGVhcm4iIGhyZWY9Imh0dHBzOi8vYXJ0aWN1bGF0ZS5jb20vc3VwcG9ydC9hcnRpY2xlL0VuZC1vZi1TdXBwb3J0LWZvci1JbnRlcm5ldC1FeHBsb3Jlci0xMSINCiAgICAgICAgdGFyZ2V0PSJfYmxhbmsiPkxlYXJuIE1vcmU8L2E+DQogICAgPC9kaXY+DQogIDwvZGl2Pg0KPC9kaXY+DQo='));
+    }
+  </script>
+
+  <script>
+    if (window.globals.hasFeature('Localization')) {
+      
+      
+    }
+  </script>
+
+  
+  <script>window.THREE = { };</script>
+  
 </head>
-<body class="bg-gradient-to-br from-blue-50 to-purple-50 min-h-screen">
-    <!-- Header -->
-    <div class="hero-gradient text-white py-8">
-        <div class="container mx-auto px-4 text-center">
-            <div class="mb-4">
-                <p class="text-lg md:text-xl font-semibold opacity-90">SD Negeri Jagamangsan 1</p>
-            </div>
-            <h1 class="text-4xl md:text-6xl font-bold mb-4">🦸‍♀️ MISI KEREN 🦸‍♂️</h1>
-            <h2 class="text-2xl md:text-3xl mb-4">Menaklukkan Perpustakaan dengan 4 Kekuatan Super!</h2>
-            <p class="text-lg md:text-xl opacity-90">Mari belajar Berpikir Komputasional sambil merapikan perpustakaan!</p>
-        </div>
-    </div>
+<body style="background: #FFFFFF" class="cs-HTML theme-unified">
+  <!-- 360 -->
+  <script>!function(){var e,i=/iPhone/i,o=/iPod/i,n=/iPad/i,t=/\biOS-universal(?:.+)Mac\b/i,r=/\bAndroid(?:.+)Mobile\b/i,a=/Android/i,d=/(?:SD4930UR|\bSilk(?:.+)Mobile\b)/i,p=/Silk/i,l=/Windows Phone/i,u=/\bWindows(?:.+)ARM\b/i,b=/BlackBerry/i,s=/BB10/i,c=/Opera Mini/i,f=/\b(CriOS|Chrome)(?:.+)Mobile/i,h=/Mobile(?:.+)Firefox\b/i,v=function(e){return void 0!==e&&"MacIntel"===e.platform&&"number"==typeof e.maxTouchPoints&&e.maxTouchPoints>1&&"undefined"==typeof MSStream};e=function(e){var m={userAgent:"",platform:"",maxTouchPoints:0};e||"undefined"==typeof navigator?"string"==typeof e?m.userAgent=e:e&&e.userAgent&&(m={userAgent:e.userAgent,platform:e.platform,maxTouchPoints:e.maxTouchPoints||0}):m={userAgent:navigator.userAgent,platform:navigator.platform,maxTouchPoints:navigator.maxTouchPoints||0};var g=m.userAgent,y=g.split("[FBAN");void 0!==y[1]&&(g=y[0]),void 0!==(y=g.split("Twitter"))[1]&&(g=y[0]);var A=function(e){return function(i){return i.test(e)}}(g),w={apple:{phone:A(i)&&!A(l),ipod:A(o),tablet:!A(i)&&(A(n)||v(m))&&!A(l),universal:A(t),device:(A(i)||A(o)||A(n)||A(t)||v(m))&&!A(l)},amazon:{phone:A(d),tablet:!A(d)&&A(p),device:A(d)||A(p)},android:{phone:!A(l)&&A(d)||!A(l)&&A(r),tablet:!A(l)&&!A(d)&&!A(r)&&(A(p)||A(a)),device:!A(l)&&(A(d)||A(p)||A(r)||A(a))||A(/\bokhttp\b/i)},windows:{phone:A(l),tablet:A(u),device:A(l)||A(u)},other:{blackberry:A(b),blackberry10:A(s),opera:A(c),firefox:A(h),chrome:A(f),device:A(b)||A(s)||A(c)||A(h)||A(f)},any:!1,phone:!1,tablet:!1};return w.any=w.apple.device||w.android.device||w.windows.device||w.other.device,w.phone=w.apple.phone||w.android.phone||w.windows.phone,w.tablet=w.apple.tablet||w.android.tablet||w.windows.tablet,w}(),"object"==typeof exports&&"undefined"!=typeof module?module.exports=e:"function"==typeof define&&define.amd?define((function(){return e})):this.isMobile=e}();
+    window.isMobile.apple.tablet = window.isMobile.apple.tablet ||
+      (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    window.isMobile.apple.device = window.isMobile.apple.device || window.isMobile.apple.tablet;
+    window.isMobile.tablet = window.isMobile.tablet || window.isMobile.apple.tablet;
+    window.isMobile.any = window.isMobile.any || window.isMobile.apple.tablet;
+  </script>
 
-    <!-- Navigation -->
-    <div class="bg-white shadow-lg sticky top-0 z-50">
-        <div class="container mx-auto px-4">
-            <div class="flex flex-wrap justify-center gap-2 py-4">
-                <button onclick="showSection('intro')" class="nav-btn bg-purple-500 hover:bg-purple-600 text-white px-4 py-2 rounded-full transition-colors">
-                    🏠 Pengantar
-                </button>
-                <button onclick="showSection('powers')" class="nav-btn bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-full transition-colors">
-                    ⚡ 4 Kekuatan Super
-                </button>
-                <button onclick="showSection('mission')" class="nav-btn bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded-full transition-colors">
-                    🎯 Misi Interaktif
-                </button>
-                <button onclick="showSection('quiz')" class="nav-btn bg-orange-500 hover:bg-orange-600 text-white px-4 py-2 rounded-full transition-colors">
-                    🧠 Kuis
-                </button>
-            </div>
-        </div>
-    </div>
+  <div id="focus-sink" tabindex="-1"></div>
 
-    <!-- Intro Section -->
-    <div id="intro" class="section container mx-auto px-4 py-8">
-        <div class="bg-white rounded-3xl shadow-xl p-8 mb-8">
-            <div class="text-center mb-8">
-                <h3 class="text-3xl font-bold text-gray-800 mb-4">📚 Lihat Perpustakaan Kita!</h3>
-                <div class="bg-yellow-100 border-l-4 border-yellow-500 p-6 rounded-lg">
-                    <p class="text-lg text-gray-700">
-                        Wah! Bukunya banyak sekali dan berantakan, ya? Jadi susah kalau mau cari buku cerita atau buku pelajaran. 
-                        Hari ini kita akan jadi pahlawan super yang akan merapikan perpustakaan!
-                    </p>
-                </div>
-            </div>
-            
-            <div class="grid md:grid-cols-2 gap-8 items-center">
-                <div class="bg-red-100 p-6 rounded-2xl">
-                    <h4 class="text-xl font-bold text-red-700 mb-4">😵 Perpustakaan Berantakan</h4>
-                    <div class="grid grid-cols-3 gap-2">
-                        <div class="bg-red-300 h-8 rounded transform rotate-12">📖</div>
-                        <div class="bg-blue-300 h-8 rounded transform -rotate-6">📚</div>
-                        <div class="bg-green-300 h-8 rounded transform rotate-45">📓</div>
-                        <div class="bg-yellow-300 h-8 rounded transform -rotate-12">📔</div>
-                        <div class="bg-purple-300 h-8 rounded transform rotate-6">📕</div>
-                        <div class="bg-pink-300 h-8 rounded transform -rotate-45">📗</div>
-                    </div>
-                    <p class="text-sm text-red-600 mt-2">Susah dicari dan tidak rapi!</p>
-                </div>
-                
-                <div class="bg-green-100 p-6 rounded-2xl">
-                    <h4 class="text-xl font-bold text-green-700 mb-4">✨ Perpustakaan Rapi</h4>
-                    <div class="grid grid-cols-3 gap-2">
-                        <div class="bg-blue-400 h-8 rounded flex items-center justify-center">📚</div>
-                        <div class="bg-blue-400 h-8 rounded flex items-center justify-center">📚</div>
-                        <div class="bg-blue-400 h-8 rounded flex items-center justify-center">📚</div>
-                        <div class="bg-green-400 h-8 rounded flex items-center justify-center">📖</div>
-                        <div class="bg-green-400 h-8 rounded flex items-center justify-center">📖</div>
-                        <div class="bg-green-400 h-8 rounded flex items-center justify-center">📖</div>
-                    </div>
-                    <p class="text-sm text-green-600 mt-2">Rapi, teratur, dan mudah dicari!</p>
-                </div>
-            </div>
-            
-            <div class="text-center mt-8">
-                <button onclick="showSection('powers')" class="bg-gradient-to-r from-purple-500 to-pink-500 hover:from-purple-600 hover:to-pink-600 text-white px-8 py-4 rounded-full text-xl font-bold transition-all transform hover:scale-105 pulse">
-                    🚀 Ayo Pelajari 4 Kekuatan Super!
-                </button>
-            </div>
-        </div>
-    </div>
+  <div id="preso"></div>
+  <script>
+    (function() {
 
-    <!-- Powers Section -->
-    <div id="powers" class="section hidden container mx-auto px-4 py-8">
-        <h3 class="text-4xl font-bold text-center text-gray-800 mb-8">⚡ 4 Kekuatan Super Berpikir Komputasional</h3>
-        
-        <div class="grid md:grid-cols-2 gap-6">
-            <!-- Power 1: Decomposition -->
-            <div class="power-card bg-white rounded-3xl shadow-xl p-6" onclick="showPowerDetail(1)">
-                <div class="text-center mb-4">
-                    <div class="text-6xl mb-2">🔨</div>
-                    <h4 class="text-2xl font-bold text-blue-600">1. Kekuatan Memecah</h4>
-                    <p class="text-gray-600">(Dekomposisi)</p>
-                </div>
-                <p class="text-gray-700 text-center">Memecah pekerjaan besar menjadi pekerjaan kecil yang mudah!</p>
-                <div class="mt-4 text-center">
-                    <span class="bg-blue-100 text-blue-800 px-3 py-1 rounded-full text-sm">Klik untuk detail</span>
-                </div>
-            </div>
+      var classTypes = [ 'desktop', 'mobile', 'phone', 'tablet' ];
 
-            <!-- Power 2: Pattern Recognition -->
-            <div class="power-card bg-white rounded-3xl shadow-xl p-6" onclick="showPowerDetail(2)">
-                <div class="text-center mb-4">
-                    <div class="text-6xl mb-2">🔍</div>
-                    <h4 class="text-2xl font-bold text-green-600">2. Kekuatan Detektif</h4>
-                    <p class="text-gray-600">(Pengenalan Pola)</p>
-                </div>
-                <p class="text-gray-700 text-center">Mencari kesamaan dan pola dari tumpukan buku!</p>
-                <div class="mt-4 text-center">
-                    <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm">Klik untuk detail</span>
-                </div>
-            </div>
+      var addDeviceClasses = function(prefix, testObj) {
+        var curr, i;
+        for (i = 0; i < classTypes.length; i++) {
+          curr = classTypes[i];
+          if (testObj[curr]) {
+            document.body.classList.add(prefix + curr);
+          }
+        }
+      };
 
-            <!-- Power 3: Abstraction -->
-            <div class="power-card bg-white rounded-3xl shadow-xl p-6" onclick="showPowerDetail(3)">
-                <div class="text-center mb-4">
-                    <div class="text-6xl mb-2">🎯</div>
-                    <h4 class="text-2xl font-bold text-purple-600">3. Kekuatan Fokus</h4>
-                    <p class="text-gray-600">(Abstraksi)</p>
-                </div>
-                <p class="text-gray-700 text-center">Fokus pada informasi yang paling penting saja!</p>
-                <div class="mt-4 text-center">
-                    <span class="bg-purple-100 text-purple-800 px-3 py-1 rounded-full text-sm">Klik untuk detail</span>
-                </div>
-            </div>
+      var params = window.globals.parseParams(),
+          isDevicePreview = params.devicepreview === '1',
+          isPhoneOverride = params.deviceType === 'phone' || (isDevicePreview && params.phone == '1'),
+          isTabletOverride = (params.deviceType === 'tablet' || isDevicePreview) && !isPhoneOverride,
+          isMobileOverride = isPhoneOverride || isTabletOverride;
 
-            <!-- Power 4: Algorithm -->
-            <div class="power-card bg-white rounded-3xl shadow-xl p-6" onclick="showPowerDetail(4)">
-                <div class="text-center mb-4">
-                    <div class="text-6xl mb-2">📜</div>
-                    <h4 class="text-2xl font-bold text-orange-600">4. Kekuatan Membuat Aturan</h4>
-                    <p class="text-gray-600">(Algoritma)</p>
-                </div>
-                <p class="text-gray-700 text-center">Membuat aturan main yang urut dan jelas!</p>
-                <div class="mt-4 text-center">
-                    <span class="bg-orange-100 text-orange-800 px-3 py-1 rounded-full text-sm">Klik untuk detail</span>
-                </div>
-            </div>
-        </div>
+      var deviceView = {
+        desktop: !window.isMobile.any && !isMobileOverride,
+        mobile: window.isMobile.any || isMobileOverride,
+        phone: isPhoneOverride || (window.isMobile.phone && !isTabletOverride),
+        tablet: isTabletOverride || window.isMobile.tablet
+      };
 
-        <div class="text-center mt-8">
-            <button onclick="showSection('mission')" class="bg-gradient-to-r from-green-500 to-blue-500 hover:from-green-600 hover:to-blue-600 text-white px-8 py-4 rounded-full text-xl font-bold transition-all transform hover:scale-105">
-                🎯 Mulai Misi Interaktif!
-            </button>
-        </div>
-    </div>
+      window.globals.deviceView = deviceView;
+      window.isMobile.desktop = !window.isMobile.any;
+      window.isMobile.mobile = window.isMobile.any;
 
-    <!-- Power Detail Modal -->
-    <div id="powerModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto">
-            <div id="powerContent" class="p-8">
-                <!-- Content will be inserted here -->
-            </div>
-            <div class="p-6 border-t text-center">
-                <button onclick="closePowerModal()" class="bg-gray-500 hover:bg-gray-600 text-white px-6 py-2 rounded-full">
-                    Tutup
-                </button>
-            </div>
-        </div>
-    </div>
+      addDeviceClasses('view-', deviceView);
 
-    <!-- Mission Section -->
-    <div id="mission" class="section hidden container mx-auto px-4 py-8">
-        <h3 class="text-4xl font-bold text-center text-gray-800 mb-8">🎯 Misi Interaktif: Rapikan Perpustakaan!</h3>
-        
-        <!-- Mission Steps -->
-        <div class="bg-white rounded-3xl shadow-xl p-8 mb-8">
-            <div class="grid md:grid-cols-4 gap-4 mb-8">
-                <div id="step1" class="step-card bg-blue-100 p-4 rounded-2xl text-center step-active">
-                    <div class="text-3xl mb-2">🔨</div>
-                    <h4 class="font-bold text-blue-700">Langkah 1</h4>
-                    <p class="text-sm text-blue-600">Memecah Tugas</p>
-                </div>
-                <div id="step2" class="step-card bg-gray-100 p-4 rounded-2xl text-center">
-                    <div class="text-3xl mb-2">🔍</div>
-                    <h4 class="font-bold text-gray-700">Langkah 2</h4>
-                    <p class="text-sm text-gray-600">Cari Pola</p>
-                </div>
-                <div id="step3" class="step-card bg-gray-100 p-4 rounded-2xl text-center">
-                    <div class="text-3xl mb-2">🎯</div>
-                    <h4 class="font-bold text-gray-700">Langkah 3</h4>
-                    <p class="text-sm text-gray-600">Fokus Info</p>
-                </div>
-                <div id="step4" class="step-card bg-gray-100 p-4 rounded-2xl text-center">
-                    <div class="text-3xl mb-2">📜</div>
-                    <h4 class="font-bold text-gray-700">Langkah 4</h4>
-                    <p class="text-sm text-gray-600">Buat Aturan</p>
-                </div>
-            </div>
+    })();
+  </script>
+  
+  <script src='story_content/triggers.js' type=text/javascript></script>
+<script src='story_content/user.js' type=text/javascript></script>
+  <div class="slide-loader"></div>
 
-            <!-- Mission Content -->
-            <div id="missionContent">
-                <!-- Step 1: Decomposition -->
-                <div id="mission1" class="mission-step">
-                    <h4 class="text-2xl font-bold text-blue-600 mb-4">🔨 Langkah 1: Memecah Tugas Besar</h4>
-                    <p class="text-lg mb-6">Tugas "Merapikan Perpustakaan" terlalu besar! Mari kita pecah menjadi tugas-tugas kecil:</p>
-                    
-                    <div class="grid md:grid-cols-2 gap-6">
-                        <div class="bg-red-100 p-6 rounded-2xl">
-                            <h5 class="font-bold text-red-700 mb-3">❌ Tugas Raksasa (Susah!)</h5>
-                            <div class="bg-red-200 p-4 rounded-lg text-center">
-                                <div class="text-4xl mb-2">👹</div>
-                                <p class="font-bold text-red-800">RAPIKAN SELURUH PERPUSTAKAAN</p>
-                            </div>
-                        </div>
-                        
-                        <div class="bg-green-100 p-6 rounded-2xl">
-                            <h5 class="font-bold text-green-700 mb-3">✅ Tugas Kecil-Kecil (Mudah!)</h5>
-                            <div class="space-y-2">
-                                <div class="bg-green-200 p-2 rounded text-sm">1. Kumpulkan semua buku</div>
-                                <div class="bg-green-200 p-2 rounded text-sm">2. Pisahkan buku dan majalah</div>
-                                <div class="bg-green-200 p-2 rounded text-sm">3. Kelompokkan buku yang mirip</div>
-                                <div class="bg-green-200 p-2 rounded text-sm">4. Beri stiker kode</div>
-                                <div class="bg-green-200 p-2 rounded text-sm">5. Susun di rak</div>
-                                <div class="bg-green-200 p-2 rounded text-sm">6. Buat daftar buku</div>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div class="flex justify-between items-center mt-6">
-                        <button onclick="showSection('powers')" class="bg-gray-500 hover:bg-gray-600 text-white px-6 py-3 rounded-full font-bold">
-                            ← Kembali ke Kekuatan Super
-                        </button>
-                        <button onclick="nextMissionStep(2)" class="bg-green-500 hover:bg-green-600 text-white px-6 py-3 rounded-full font-bold">
-                            Lanjut ke Langkah 2 🔍
-                        </button>
-                    </div>
-                </div>
+  <script>
+    var doc = document, loader = doc.body.querySelector('.slide-loader'); [ 1, 2, 3 ].forEach(function(n) { var d = doc.createElement('div'); d.style.backgroundColor = window.globals.preloaderColor; d.classList.add('mobile-loader-dot'); d.classList.add('dot' + n); loader.appendChild(d); });
+  </script>
 
-                <!-- Step 2: Pattern Recognition -->
-                <div id="mission2" class="mission-step hidden">
-                    <h4 class="text-2xl font-bold text-green-600 mb-4">🔍 Langkah 2: Jadi Detektif Pencari Pola</h4>
-                    <p class="text-lg mb-6">Sekarang mari kita kelompokkan buku berdasarkan kesamaannya. Seret buku ke kelompok yang tepat!</p>
-                    
-                    <div class="grid md:grid-cols-3 gap-4 mb-6">
-                        <div class="drop-zone bg-blue-100 border-dashed border-2 border-blue-300 p-4 rounded-2xl min-h-32" data-category="cerita">
-                            <h5 class="font-bold text-blue-700 text-center mb-2">📖 Kelompok Cerita</h5>
-                            <p class="text-sm text-blue-600 text-center">Buku petualangan, dongeng, novel</p>
-                            <div class="books-container mt-4"></div>
-                        </div>
-                        
-                        <div class="drop-zone bg-green-100 border-dashed border-2 border-green-300 p-4 rounded-2xl min-h-32" data-category="pengetahuan">
-                            <h5 class="font-bold text-green-700 text-center mb-2">🔬 Kelompok Pengetahuan</h5>
-                            <p class="text-sm text-green-600 text-center">Sains, alam, pelajaran</p>
-                            <div class="books-container mt-4"></div>
-                        </div>
-                        
-                        <div class="drop-zone bg-purple-100 border-dashed border-2 border-purple-300 p-4 rounded-2xl min-h-32" data-category="komik">
-                            <h5 class="font-bold text-purple-700 text-center mb-2">😄 Kelompok Komik</h5>
-                            <p class="text-sm text-purple-600 text-center">Komik, manga, kartun</p>
-                            <div class="books-container mt-4"></div>
-                        </div>
-                    </div>
-                    
-                    <div class="bg-yellow-100 p-4 rounded-2xl mb-6">
-                        <h5 class="font-bold text-yellow-700 mb-2">📚 Buku-buku yang Perlu Dikelompokkan:</h5>
-                        <p class="text-sm text-yellow-600 mb-3">💡 Klik buku untuk memilih (akan ada lingkaran biru), lalu klik kelompok yang tepat. Atau seret langsung ke kelompok!</p>
-                        <div id="unsortedBooks" class="flex flex-wrap gap-2">
-                            <div class="book-item bg-white p-3 rounded-lg shadow cursor-pointer" data-category="cerita">
-                                <div class="text-2xl mb-1">📖</div>
-                                <p class="text-xs font-bold">Laskar Pelangi</p>
-                            </div>
-                            <div class="book-item bg-white p-3 rounded-lg shadow cursor-pointer" data-category="pengetahuan">
-                                <div class="text-2xl mb-1">🔬</div>
-                                <p class="text-xs font-bold">Ensiklopedia Hewan</p>
-                            </div>
-                            <div class="book-item bg-white p-3 rounded-lg shadow cursor-pointer" data-category="komik">
-                                <div class="text-2xl mb-1">😄</div>
-                                <p class="text-xs font-bold">Doraemon Vol.1</p>
-                            </div>
-                            <div class="book-item bg-white p-3 rounded-lg shadow cursor-pointer" data-category="cerita">
-                                <div class="text-2xl mb-1">📖</div>
-                                <p class="text-xs font-bold">Harry Potter</p>
-                            </div>
-                            <div class="book-item bg-white p-3 rounded-lg shadow cursor-pointer" data-category="pengetahuan">
-                                <div class="text-2xl mb-1">🔬</div>
-                                <p class="text-xs font-bold">Tubuh Manusia</p>
-                            </div>
-                            <div class="book-item bg-white p-3 rounded-lg shadow cursor-pointer" data-category="komik">
-                                <div class="text-2xl mb-1">😄</div>
-                                <p class="text-xs font-bold">Naruto</p>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div class="flex justify-between items-center">
-                        <button onclick="previousMissionStep(1)" class="bg-gray-500 hover:bg-gray-600 text-white px-6 py-3 rounded-full font-bold">
-                            ← Kembali ke Langkah 1
-                        </button>
-                        <button id="step2NextBtn" onclick="nextMissionStep(3)" class="bg-purple-500 hover:bg-purple-600 text-white px-6 py-3 rounded-full font-bold opacity-50 cursor-not-allowed" disabled>
-                            Lanjut ke Langkah 3 🎯
-                        </button>
-                    </div>
-                </div>
+  <div class="mobile-load-title-overlay" style="display: none">
+    <div class="mobile-load-title">Digital Storytelling</div>
+  </div>
 
-                <!-- Step 3: Abstraction -->
-                <div id="mission3" class="mission-step hidden">
-                    <h4 class="text-2xl font-bold text-purple-600 mb-4">🎯 Langkah 3: Fokus pada Info Penting</h4>
-                    <p class="text-lg mb-6">Setiap buku punya banyak informasi. Mari kita pilih yang paling penting untuk "KTP Buku"!</p>
-                    
-                    <div class="grid md:grid-cols-2 gap-6 mb-6">
-                        <div class="bg-red-100 p-6 rounded-2xl">
-                            <h5 class="font-bold text-red-700 mb-3">❌ Terlalu Banyak Info (Pusing!)</h5>
-                            <div class="bg-white p-4 rounded-lg">
-                                <p class="text-sm mb-2"><strong>Judul:</strong> Laskar Pelangi</p>
-                                <p class="text-sm mb-2"><strong>Warna Sampul:</strong> Biru</p>
-                                <p class="text-sm mb-2"><strong>Tebal:</strong> 529 halaman</p>
-                                <p class="text-sm mb-2"><strong>Berat:</strong> 800 gram</p>
-                                <p class="text-sm mb-2"><strong>Harga:</strong> Rp 75.000</p>
-                                <p class="text-sm mb-2"><strong>Penerbit:</strong> Bentang</p>
-                                <p class="text-sm mb-2"><strong>Tahun:</strong> 2005</p>
-                                <p class="text-sm"><strong>Kelompok:</strong> Cerita</p>
-                            </div>
-                        </div>
-                        
-                        <div class="bg-green-100 p-6 rounded-2xl">
-                            <h5 class="font-bold text-green-700 mb-3">✅ Info Penting Saja (Fokus!)</h5>
-                            <div class="bg-white p-4 rounded-lg border-2 border-green-400">
-                                <div class="text-center mb-4">
-                                    <h6 class="font-bold text-green-700">🆔 KTP BUKU</h6>
-                                </div>
-                                <p class="text-sm mb-2"><strong>Judul:</strong> Laskar Pelangi</p>
-                                <p class="text-sm mb-2"><strong>Kelompok:</strong> Cerita</p>
-                                <p class="text-sm"><strong>Kode Rahasia:</strong> CERITA-01</p>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div class="bg-blue-100 p-6 rounded-2xl mb-6">
-                        <h5 class="font-bold text-blue-700 mb-4">🎯 Latihan: Pilih Info Penting!</h5>
-                        <p class="mb-4">Dari buku "Ensiklopedia Hewan", info mana yang penting untuk KTP Buku?</p>
-                        
-                        <div class="grid md:grid-cols-2 gap-4">
-                            <div class="space-y-2">
-                                <label class="flex items-center space-x-2 cursor-pointer">
-                                    <input type="checkbox" class="info-checkbox" data-important="true">
-                                    <span>Judul: Ensiklopedia Hewan</span>
-                                </label>
-                                <label class="flex items-center space-x-2 cursor-pointer">
-                                    <input type="checkbox" class="info-checkbox" data-important="false">
-                                    <span>Warna Sampul: Hijau</span>
-                                </label>
-                                <label class="flex items-center space-x-2 cursor-pointer">
-                                    <input type="checkbox" class="info-checkbox" data-important="true">
-                                    <span>Kelompok: Pengetahuan</span>
-                                </label>
-                                <label class="flex items-center space-x-2 cursor-pointer">
-                                    <input type="checkbox" class="info-checkbox" data-important="false">
-                                    <span>Berat: 1.2 kg</span>
-                                </label>
-                            </div>
-                            <div class="space-y-2">
-                                <label class="flex items-center space-x-2 cursor-pointer">
-                                    <input type="checkbox" class="info-checkbox" data-important="true">
-                                    <span>Kode: PENGETAHUAN-01</span>
-                                </label>
-                                <label class="flex items-center space-x-2 cursor-pointer">
-                                    <input type="checkbox" class="info-checkbox" data-important="false">
-                                    <span>Harga: Rp 120.000</span>
-                                </label>
-                                <label class="flex items-center space-x-2 cursor-pointer">
-                                    <input type="checkbox" class="info-checkbox" data-important="false">
-                                    <span>Tebal: 456 halaman</span>
-                                </label>
-                                <label class="flex items-center space-x-2 cursor-pointer">
-                                    <input type="checkbox" class="info-checkbox" data-important="false">
-                                    <span>Tahun Terbit: 2020</span>
-                                </label>
-                            </div>
-                        </div>
-                        
-                        <div class="mt-4">
-                            <button onclick="checkAbstraction()" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded-full">
-                                Periksa Jawaban
-                            </button>
-                            <div id="abstractionResult" class="mt-2"></div>
-                        </div>
-                    </div>
-                    
-                    <div class="flex justify-between items-center">
-                        <button onclick="previousMissionStep(2)" class="bg-gray-500 hover:bg-gray-600 text-white px-6 py-3 rounded-full font-bold">
-                            ← Kembali ke Langkah 2
-                        </button>
-                        <button id="step3NextBtn" onclick="nextMissionStep(4)" class="bg-orange-500 hover:bg-orange-600 text-white px-6 py-3 rounded-full font-bold opacity-50 cursor-not-allowed" disabled>
-                            Lanjut ke Langkah 4 📜
-                        </button>
-                    </div>
-                </div>
+  <div class="mobile-chrome-warning"></div>
 
-                <!-- Step 4: Algorithm -->
-                <div id="mission4" class="mission-step hidden">
-                    <h4 class="text-2xl font-bold text-orange-600 mb-4">📜 Langkah 4: Membuat Aturan Main</h4>
-                    <p class="text-lg mb-6">Sekarang kita buat aturan yang jelas dan berurutan untuk merapikan satu buku!</p>
-                    
-                    <div class="bg-orange-100 p-6 rounded-2xl mb-6">
-                        <h5 class="font-bold text-orange-700 mb-4">📋 Aturan Main Merapikan Satu Buku:</h5>
-                        <div id="algorithmSteps" class="space-y-3">
-                            <div class="algorithm-step bg-white p-3 rounded-lg flex items-center space-x-3" data-step="1">
-                                <div class="w-8 h-8 bg-orange-500 text-white rounded-full flex items-center justify-center font-bold">1</div>
-                                <span>Ambil satu buku</span>
-                                <button onclick="executeStep(1)" class="ml-auto bg-orange-500 text-white px-3 py-1 rounded-full text-sm">Jalankan</button>
-                            </div>
-                            <div class="algorithm-step bg-gray-100 p-3 rounded-lg flex items-center space-x-3" data-step="2">
-                                <div class="w-8 h-8 bg-gray-400 text-white rounded-full flex items-center justify-center font-bold">2</div>
-                                <span>Lihat judulnya dan tentukan kelompoknya</span>
-                                <button onclick="executeStep(2)" class="ml-auto bg-gray-400 text-white px-3 py-1 rounded-full text-sm" disabled>Jalankan</button>
-                            </div>
-                            <div class="algorithm-step bg-gray-100 p-3 rounded-lg flex items-center space-x-3" data-step="3">
-                                <div class="w-8 h-8 bg-gray-400 text-white rounded-full flex items-center justify-center font-bold">3</div>
-                                <span>Tulis kode rahasia di stiker</span>
-                                <button onclick="executeStep(3)" class="ml-auto bg-gray-400 text-white px-3 py-1 rounded-full text-sm" disabled>Jalankan</button>
-                            </div>
-                            <div class="algorithm-step bg-gray-100 p-3 rounded-lg flex items-center space-x-3" data-step="4">
-                                <div class="w-8 h-8 bg-gray-400 text-white rounded-full flex items-center justify-center font-bold">4</div>
-                                <span>Tempel stiker di punggung buku</span>
-                                <button onclick="executeStep(4)" class="ml-auto bg-gray-400 text-white px-3 py-1 rounded-full text-sm" disabled>Jalankan</button>
-                            </div>
-                            <div class="algorithm-step bg-gray-100 p-3 rounded-lg flex items-center space-x-3" data-step="5">
-                                <div class="w-8 h-8 bg-gray-400 text-white rounded-full flex items-center justify-center font-bold">5</div>
-                                <span>Catat di buku daftar</span>
-                                <button onclick="executeStep(5)" class="ml-auto bg-gray-400 text-white px-3 py-1 rounded-full text-sm" disabled>Jalankan</button>
-                            </div>
-                            <div class="algorithm-step bg-gray-100 p-3 rounded-lg flex items-center space-x-3" data-step="6">
-                                <div class="w-8 h-8 bg-gray-400 text-white rounded-full flex items-center justify-center font-bold">6</div>
-                                <span>Taruh buku di rak yang tepat</span>
-                                <button onclick="executeStep(6)" class="ml-auto bg-gray-400 text-white px-3 py-1 rounded-full text-sm" disabled>Jalankan</button>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div class="grid md:grid-cols-2 gap-6 mb-6">
-                        <div class="bg-white p-6 rounded-2xl border-2 border-gray-200">
-                            <h5 class="font-bold text-gray-700 mb-4">📖 Simulasi Buku:</h5>
-                            <div id="simulationBook" class="text-center">
-                                <div class="text-6xl mb-2">📚</div>
-                                <p class="font-bold">Klik "Jalankan" untuk memulai!</p>
-                            </div>
-                        </div>
-                        
-                        <div class="bg-white p-6 rounded-2xl border-2 border-gray-200">
-                            <h5 class="font-bold text-gray-700 mb-4">📝 Log Aktivitas:</h5>
-                            <div id="activityLog" class="text-sm space-y-1 max-h-40 overflow-y-auto">
-                                <p class="text-gray-500">Belum ada aktivitas...</p>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div class="flex justify-between items-center">
-                        <button onclick="previousMissionStep(3)" class="bg-gray-500 hover:bg-gray-600 text-white px-6 py-3 rounded-full font-bold">
-                            ← Kembali ke Langkah 3
-                        </button>
-                        <button id="step4NextBtn" onclick="completeMission()" class="bg-green-500 hover:bg-green-600 text-white px-6 py-3 rounded-full font-bold opacity-50 cursor-not-allowed" disabled>
-                            🎉 Selesaikan Misi!
-                        </button>
-                    </div>
-                </div>
+  
+<style>
+  .warn-connection-dialog {
+    display: none;
+    background: transparent;
+    pointer-events: all;
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 999;
+  }
 
-                <!-- Mission Complete -->
-                <div id="missionComplete" class="mission-step hidden text-center">
-                    <div class="celebration">
-                        <h4 class="text-4xl font-bold text-green-600 mb-4">🎉 MISI BERHASIL! 🎉</h4>
-                        <div class="text-8xl mb-4">🏆</div>
-                        <p class="text-xl mb-6">Selamat! Kamu telah berhasil menaklukkan perpustakaan dengan 4 Kekuatan Super Berpikir Komputasional!</p>
-                        
-                        <div class="bg-gradient-to-r from-yellow-100 to-orange-100 p-6 rounded-2xl mb-6">
-                            <h5 class="font-bold text-orange-700 mb-4">🌟 Yang Sudah Kamu Pelajari:</h5>
-                            <div class="grid md:grid-cols-2 gap-4">
-                                <div class="text-left">
-                                    <p class="mb-2">🔨 <strong>Dekomposisi:</strong> Memecah masalah besar</p>
-                                    <p class="mb-2">🔍 <strong>Pengenalan Pola:</strong> Mencari kesamaan</p>
-                                </div>
-                                <div class="text-left">
-                                    <p class="mb-2">🎯 <strong>Abstraksi:</strong> Fokus pada yang penting</p>
-                                    <p class="mb-2">📜 <strong>Algoritma:</strong> Membuat aturan yang jelas</p>
-                                </div>
-                            </div>
-                        </div>
-                        
-                        <div class="space-y-4">
-                            <button onclick="showSection('quiz')" class="bg-purple-500 hover:bg-purple-600 text-white px-8 py-4 rounded-full text-xl font-bold">
-                                🧠 Uji Pemahaman dengan Kuis
-                            </button>
-                            <br>
-                            <button onclick="resetMission()" class="bg-blue-500 hover:bg-blue-600 text-white px-6 py-3 rounded-full font-bold">
-                                🔄 Ulangi Misi
-                            </button>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </div>
+  .warn-connection-content {
+    pointer-events: all;
+    border-radius: 4px;
+    background: white;
+    border: 1px solid #E7E7E7;
+    color: #333333;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.25);
+    transition: all 150ms ease-out;
+    position: absolute;
+    white-space: nowrap;
+  }
 
-    <!-- Quiz Section -->
-    <div id="quiz" class="section hidden container mx-auto px-4 py-8">
-        <h3 class="text-4xl font-bold text-center text-gray-800 mb-8">🧠 Kuis: Uji Pemahaman Kamu!</h3>
-        
-        <div class="bg-white rounded-3xl shadow-xl p-8">
-            <div id="quizContent">
-                <div class="quiz-question" id="question1">
-                    <h4 class="text-2xl font-bold text-purple-600 mb-4">Pertanyaan 1 dari 4</h4>
-                    <p class="text-lg mb-6">Apa yang dimaksud dengan "Dekomposisi" dalam berpikir komputasional?</p>
-                    
-                    <div class="space-y-3">
-                        <label class="flex items-center space-x-3 cursor-pointer p-3 rounded-lg hover:bg-gray-50">
-                            <input type="radio" name="q1" value="a" class="text-purple-600">
-                            <span>Menghancurkan buku-buku yang rusak</span>
-                        </label>
-                        <label class="flex items-center space-x-3 cursor-pointer p-3 rounded-lg hover:bg-gray-50">
-                            <input type="radio" name="q1" value="b" class="text-purple-600">
-                            <span>Memecah masalah besar menjadi masalah-masalah kecil yang mudah diselesaikan</span>
-                        </label>
-                        <label class="flex items-center space-x-3 cursor-pointer p-3 rounded-lg hover:bg-gray-50">
-                            <input type="radio" name="q1" value="c" class="text-purple-600">
-                            <span>Menyusun buku berdasarkan warna sampul</span>
-                        </label>
-                        <label class="flex items-center space-x-3 cursor-pointer p-3 rounded-lg hover:bg-gray-50">
-                            <input type="radio" name="q1" value="d" class="text-purple-600">
-                            <span>Membuat daftar semua buku di perpustakaan</span>
-                        </label>
-                    </div>
-                </div>
-                
-                <div class="quiz-question hidden" id="question2">
-                    <h4 class="text-2xl font-bold text-green-600 mb-4">Pertanyaan 2 dari 4</h4>
-                    <p class="text-lg mb-6">Dalam "Pengenalan Pola", kita mengelompokkan buku berdasarkan...</p>
-                    
-                    <div class="space-y-3">
-                        <label class="flex items-center space-x-3 cursor-pointer p-3 rounded-lg hover:bg-gray-50">
-                            <input type="radio" name="q2" value="a" class="text-green-600">
-                            <span>Warna sampul yang sama</span>
-                        </label>
-                        <label class="flex items-center space-x-3 cursor-pointer p-3 rounded-lg hover:bg-gray-50">
-                            <input type="radio" name="q2" value="b" class="text-green-600">
-                            <span>Kesamaan isi atau topik buku</span>
-                        </label>
-                        <label class="flex items-center space-x-3 cursor-pointer p-3 rounded-lg hover:bg-gray-50">
-                            <input type="radio" name="q2" value="c" class="text-green-600">
-                            <span>Ukuran buku yang sama</span>
-                        </label>
-                        <label class="flex items-center space-x-3 cursor-pointer p-3 rounded-lg hover:bg-gray-50">
-                            <input type="radio" name="q2" value="d" class="text-green-600">
-                            <span>Harga buku yang sama</span>
-                        </label>
-                    </div>
-                </div>
-                
-                <div class="quiz-question hidden" id="question3">
-                    <h4 class="text-2xl font-bold text-blue-600 mb-4">Pertanyaan 3 dari 4</h4>
-                    <p class="text-lg mb-6">Dalam "Abstraksi", informasi apa saja yang PENTING untuk KTP Buku?</p>
-                    
-                    <div class="space-y-3">
-                        <label class="flex items-center space-x-3 cursor-pointer p-3 rounded-lg hover:bg-gray-50">
-                            <input type="checkbox" name="q3" value="judul" class="text-blue-600">
-                            <span>Judul buku</span>
-                        </label>
-                        <label class="flex items-center space-x-3 cursor-pointer p-3 rounded-lg hover:bg-gray-50">
-                            <input type="checkbox" name="q3" value="warna" class="text-blue-600">
-                            <span>Warna sampul</span>
-                        </label>
-                        <label class="flex items-center space-x-3 cursor-pointer p-3 rounded-lg hover:bg-gray-50">
-                            <input type="checkbox" name="q3" value="kelompok" class="text-blue-600">
-                            <span>Kelompok buku</span>
-                        </label>
-                        <label class="flex items-center space-x-3 cursor-pointer p-3 rounded-lg hover:bg-gray-50">
-                            <input type="checkbox" name="q3" value="berat" class="text-blue-600">
-                            <span>Berat buku</span>
-                        </label>
-                        <label class="flex items-center space-x-3 cursor-pointer p-3 rounded-lg hover:bg-gray-50">
-                            <input type="checkbox" name="q3" value="kode" class="text-blue-600">
-                            <span>Kode rahasia</span>
-                        </label>
-                        <label class="flex items-center space-x-3 cursor-pointer p-3 rounded-lg hover:bg-gray-50">
-                            <input type="checkbox" name="q3" value="harga" class="text-blue-600">
-                            <span>Harga buku</span>
-                        </label>
-                    </div>
-                </div>
-                
-                <div class="quiz-question hidden" id="question4">
-                    <h4 class="text-2xl font-bold text-orange-600 mb-4">Pertanyaan 4 dari 4</h4>
-                    <p class="text-lg mb-6">Urutkan langkah-langkah algoritma merapikan buku yang benar:</p>
-                    
-                    <div id="sortableSteps" class="space-y-2">
-                        <div class="algorithm-item bg-gray-100 p-3 rounded-lg cursor-move" data-order="3">
-                            <span class="font-bold">A.</span> Tulis kode rahasia di stiker
-                        </div>
-                        <div class="algorithm-item bg-gray-100 p-3 rounded-lg cursor-move" data-order="1">
-                            <span class="font-bold">B.</span> Ambil satu buku
-                        </div>
-                        <div class="algorithm-item bg-gray-100 p-3 rounded-lg cursor-move" data-order="5">
-                            <span class="font-bold">C.</span> Catat di buku daftar
-                        </div>
-                        <div class="algorithm-item bg-gray-100 p-3 rounded-lg cursor-move" data-order="2">
-                            <span class="font-bold">D.</span> Lihat judulnya dan tentukan kelompoknya
-                        </div>
-                        <div class="algorithm-item bg-gray-100 p-3 rounded-lg cursor-move" data-order="6">
-                            <span class="font-bold">E.</span> Taruh buku di rak yang tepat
-                        </div>
-                        <div class="algorithm-item bg-gray-100 p-3 rounded-lg cursor-move" data-order="4">
-                            <span class="font-bold">F.</span> Tempel stiker di punggung buku
-                        </div>
-                    </div>
-                    <p class="text-sm text-gray-600 mt-2">💡 Seret untuk mengurutkan langkah-langkah!</p>
-                </div>
-                
-                <div id="quizResult" class="hidden text-center">
-                    <div class="text-6xl mb-4">🏆</div>
-                    <h4 class="text-3xl font-bold text-green-600 mb-4">Hasil Kuis</h4>
-                    <div id="scoreDisplay" class="text-2xl font-bold mb-6"></div>
-                    <div id="feedback" class="text-lg mb-6"></div>
-                    <button onclick="resetQuiz()" class="bg-purple-500 hover:bg-purple-600 text-white px-6 py-3 rounded-full font-bold">
-                        🔄 Ulangi Kuis
-                    </button>
-                </div>
-            </div>
-            
-            <div class="flex justify-between mt-8">
-                <button id="prevBtn" onclick="previousQuestion()" class="bg-gray-500 hover:bg-gray-600 text-white px-6 py-3 rounded-full font-bold hidden">
-                    ← Sebelumnya
-                </button>
-                <button id="nextBtn" onclick="nextQuestion()" class="bg-purple-500 hover:bg-purple-600 text-white px-6 py-3 rounded-full font-bold ml-auto">
-                    Selanjutnya →
-                </button>
-                <button id="submitBtn" onclick="submitQuiz()" class="bg-green-500 hover:bg-green-600 text-white px-6 py-3 rounded-full font-bold ml-auto hidden">
-                    Selesai Kuis
-                </button>
-            </div>
-        </div>
-    </div>
+  .view-phone.is-landscape .warn-connection-content {
+    left: 23px;
+    bottom: 23px;
+  }
 
-    <script>
-        // Global variables
-        let currentSection = 'intro';
-        let currentQuestion = 1;
-        let currentMissionStep = 1;
-        let currentAlgorithmStep = 0;
-        let quizAnswers = {};
-        let booksPlaced = 0;
-        let abstractionCompleted = false;
-        let algorithmCompleted = false;
+  .view-tablet.is-landscape .warn-connection-content {
+    left: 50%;
+    top: 20px;
+    transform: translateX(-50%);
+  }
 
-        // Custom alert function
-        function showCustomAlert(message, type = 'info') {
-            // Remove existing alerts
-            const existingAlert = document.getElementById('customAlert');
-            if (existingAlert) {
-                existingAlert.remove();
+  .view-mobile.is-portrait .warn-connection-content {
+    transform: translate(-50%, calc(-100% - 15px));
+  }
+
+  .warn-connection-content p {
+    display: inline-block;
+    margin: 0 8px 0 0;
+    line-height: 33px;
+    font-size: 11px;
+  }
+
+  .warn-connection-content svg {
+    position: relative;
+    vertical-align: middle;
+    margin: 0 2px 2px 8px;
+  }
+
+  .view-desktop .warn-connection-content {
+    left: 1.5em;
+    bottom: 1.5em;
+  }
+
+  .view-desktop .warn-connection-content p {
+    font-size: 1.1em;
+  }
+
+  .is-offline .warn-connection-dialog {
+    display: block;
+  }
+
+  .is-offline .cs-panel * {
+    pointer-events: none !important;
+  }
+
+  .is-offline .cs-panel {
+    pointer-events: all !important;
+  }
+
+  .is-offline #nav-controls * {
+    pointer-events: none !important;
+  }
+
+  .is-offline #nav-controls {
+    pointer-events: all !important;
+  }
+</style>
+
+<div class="warn-connection-dialog" role="alertdialog" aria-modal="true" tabindex="0" aria-labelledby="warn-connection-message">
+  <div class="warn-connection-content">
+    <svg width="17" height="15" viewBox="0 0 17 15" xmlns="http://www.w3.org/2000/svg">
+      <path fill="#8F0000" stroke="white" d="M16.07,12.98 L15.88,12.23 L9.51,1.21 C8.97,0.26,7.6,0.26,7.06,1.21 L0.69,12.23 C0.15,13.16,0.81,14.36,1.91,14.36 H14.65 C15.47,14.36,16.05,13.7,16.07,12.98 Z"/>
+      <path fill="white" stroke="white" d="M8.58,5.5 C8.35,5.28,8.5,5.35,8.21,5.32 C8.09,5.35,7.97,5.49,7.96,5.67 C7.97,5.79,7.98,5.92,7.98,6.04 L7.98,6.04 C7.99,6.17,8,6.31,8.01,6.43 L8.01,6.44 C8.03,6.92,8.06,7.41,8.09,7.9 L8.09,7.9 C8.12,8.39,8.14,8.88,8.17,9.37 C8.17,9.39,8.18,9.42,8.2,9.44 C8.23,9.46,8.25,9.47,8.28,9.47 C8.31,9.47,8.34,9.46,8.35,9.44 C8.37,9.43,8.38,9.4,8.39,9.35 L8.39,9.34 C8.39,9.24,8.4,9.15,8.4,9.05 L8.4,9.05 C8.41,8.96,8.41,8.86,8.42,8.75 C8.43,8.44,8.45,8.12,8.47,7.81 L8.47,7.81 C8.49,7.49,8.51,7.18,8.53,6.87 C8.55,6.46,8.56,6.05,8.59,5.64 L8.6,5.62 C8.6,5.57,8.59,5.53,8.58,5.5 L8.21,5.32 Z"/>
+      <circle fill="white" stroke="white" cx="8.3" cy="11.35" r="0.3"/>
+    </svg>
+    <p id="warn-connection-message">You are offline. Trying to reconnect...</p>
+  </div>
+</div>
+
+<script>
+  (function() {
+    window.DS.connection = {
+      warningShown: false,
+      assets: {},
+      loadingAssetGroup: false,
+      retryDelay: 500
+    };
+
+    var connectionSettings = window.globals.connectionSettings || {};
+
+    var useConnectionMessages = window.AbortController != null &&
+      window.location.protocol != 'file:' &&
+      connectionSettings.mode === 'normal';
+
+    window.DS.connection.useConnectionMessages = useConnectionMessages;
+
+    var assetCount = 0;
+    var checkLoadedId;
+
+
+    if (useConnectionMessages && connectionSettings != null) {
+      var contentEl = document.querySelector('.warn-connection-content');
+      var messageEl = contentEl.querySelector('p');
+
+      if (connectionSettings.useDarkTheme) {
+        contentEl.style.borderColor = '#BABBBA';
+        contentEl.style.backgroundColor = '#282828';
+        contentEl.style.color = '#FFFFFF';
+      }
+
+      if (connectionSettings.message != null) {
+        messageEl.textContent = window.decodeURIComponent(connectionSettings.message);
+      }
+    }
+
+    function checkAssetsReady() {
+      for (var i in DS.connection.assets) {
+        if (!DS.connection.assets[i].success) {
+          return false;
+        }
+      }
+      return true;
+    }
+
+    function stopAssetGroup() {
+      if (!useConnectionMessages) { return; }
+
+      assetCount = 0;
+
+      DS.connection.oldAssetGroup = DS.connection.assets;
+      DS.connection.assets = {};
+      DS.connection.loadingAssetGroup = false;
+      clearInterval(checkLoadedId);
+    }
+
+    function startAssetGroup() {
+      if (!useConnectionMessages) { return; }
+      var ticks = 0;
+      clearInterval(checkLoadedId);
+      checkLoadedId = setInterval(function() {
+        var loaded = 0;
+        if (assetCount === 0 && loaded === 0) {
+          clearInterval(checkLoadedId);
+          return;
+        }
+
+        for (var i in DS.connection.assets) {
+          if (DS.connection.assets[i].success) {
+            loaded++;
+          }
+        }
+
+        if (assetCount === loaded && checkAssetsReady()) {
+          for (var i in DS.connection.assets) {
+            if (DS.connection.assets[i].action) {
+              DS.connection.assets[i].action();
             }
+          }
+          hideWarning();
+          stopAssetGroup();
+        }
+      }, 100)
+    }
 
-            const alertDiv = document.createElement('div');
-            alertDiv.id = 'customAlert';
-            alertDiv.className = `fixed top-4 left-1/2 transform -translate-x-1/2 z-50 p-4 rounded-lg shadow-lg max-w-md text-center transition-all duration-300`;
-            
-            if (type === 'success') {
-                alertDiv.className += ' bg-green-100 border border-green-400 text-green-700';
-            } else if (type === 'error') {
-                alertDiv.className += ' bg-red-100 border border-red-400 text-red-700';
-            } else {
-                alertDiv.className += ' bg-blue-100 border border-blue-400 text-blue-700';
+    function requiredAsset(url, action, retry, type) {
+      if (!useConnectionMessages) { return; }
+      if (DS.connection.assets[url]) { return; }
+
+      DS.connection.assets[url] = {
+        success: false, action: action, retry: retry, type: type
+      };
+      assetCount = Object.keys(DS.connection.assets).length;
+      if (!DS.connection.loadingAssetGroup) {
+        startAssetGroup();
+      }
+      DS.connection.loadingAssetGroup = true;
+    }
+
+    function assetLoaded(url) {
+      if (!useConnectionMessages) { return; }
+      if (DS.connection.assets[url]) {
+        DS.connection.assets[url].success = true;
+      }
+    }
+
+    function assetFailed(url) {
+      if (!useConnectionMessages) { return; }
+      if (!DS.connection.assets[url]) {
+        if (/\.js$/.test(url) && url.indexOf('transcripts') === -1) {
+          setTimeout(function() {
+            if (DS.connection.lastSlideLoaded != null) {
+              DS.connection.lastSlideLoaded();
             }
-            
-            alertDiv.innerHTML = `
-                <p class="font-bold">${message}</p>
-                <button onclick="this.parentElement.remove()" class="mt-2 px-3 py-1 bg-white rounded text-sm hover:bg-gray-50">
-                    Tutup
-                </button>
-            `;
-            
-            document.body.appendChild(alertDiv);
-            
-            // Auto remove after 3 seconds
-            setTimeout(() => {
-                if (alertDiv.parentElement) {
-                    alertDiv.remove();
-                }
-            }, 3000);
+          }, DS.connection.retryDelay);
         }
+        return;
+      }
+      if (!DS.connection.warningShown) { showWarning(); }
+      if (DS.connection.assets[url].retry) {
+        setTimeout(function() {
+          if (!DS.connection.assets[url].success) {
+            DS.connection.assets[url].retry()
+          }
+        }, DS.connection.retryDelay);
+      }
+    }
 
-        // Power details data
-        const powerDetails = {
-            1: {
-                title: "🔨 Kekuatan Memecah (Dekomposisi)",
-                content: `
-                    <h4 class="text-2xl font-bold text-blue-600 mb-4">Apa itu Dekomposisi?</h4>
-                    <p class="text-lg mb-6">Dekomposisi adalah memecah masalah besar menjadi masalah-masalah kecil yang lebih mudah diselesaikan!</p>
-                    
-                    <div class="bg-blue-50 p-6 rounded-2xl mb-6">
-                        <h5 class="font-bold text-blue-700 mb-4">🎯 Contoh dalam Kehidupan Sehari-hari:</h5>
-                        <div class="grid md:grid-cols-2 gap-4">
-                            <div class="bg-white p-4 rounded-lg">
-                                <h6 class="font-bold text-blue-600 mb-2">Membersihkan Kamar</h6>
-                                <ul class="text-sm space-y-1">
-                                    <li>• Rapikan tempat tidur</li>
-                                    <li>• Kumpulkan baju kotor</li>
-                                    <li>• Susun buku di meja</li>
-                                    <li>• Sapu lantai</li>
-                                </ul>
-                            </div>
-                            <div class="bg-white p-4 rounded-lg">
-                                <h6 class="font-bold text-blue-600 mb-2">Membuat Kue</h6>
-                                <ul class="text-sm space-y-1">
-                                    <li>• Siapkan bahan-bahan</li>
-                                    <li>• Campur adonan</li>
-                                    <li>• Panggang dalam oven</li>
-                                    <li>• Hias kue</li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div class="bg-yellow-100 p-4 rounded-lg">
-                        <p class="text-yellow-800"><strong>💡 Ingat:</strong> Dengan memecah tugas besar, kita jadi tidak kewalahan dan bisa menyelesaikan satu per satu dengan mudah!</p>
-                    </div>
-                `
-            },
-            2: {
-                title: "🔍 Kekuatan Detektif (Pengenalan Pola)",
-                content: `
-                    <h4 class="text-2xl font-bold text-green-600 mb-4">Apa itu Pengenalan Pola?</h4>
-                    <p class="text-lg mb-6">Pengenalan pola adalah mencari kesamaan atau pola dari hal-hal yang kita lihat, seperti detektif yang mencari petunjuk!</p>
-                    
-                    <div class="bg-green-50 p-6 rounded-2xl mb-6">
-                        <h5 class="font-bold text-green-700 mb-4">🔎 Contoh Mencari Pola:</h5>
-                        <div class="grid md:grid-cols-3 gap-4">
-                            <div class="bg-white p-4 rounded-lg text-center">
-                                <div class="text-3xl mb-2">🍎🍌🍎🍌</div>
-                                <p class="text-sm font-bold">Pola Buah</p>
-                                <p class="text-xs">Apel-Pisang-Apel-Pisang</p>
-                            </div>
-                            <div class="bg-white p-4 rounded-lg text-center">
-                                <div class="text-3xl mb-2">🔴🔵🔴🔵</div>
-                                <p class="text-sm font-bold">Pola Warna</p>
-                                <p class="text-xs">Merah-Biru-Merah-Biru</p>
-                            </div>
-                            <div class="bg-white p-4 rounded-lg text-center">
-                                <div class="text-3xl mb-2">📖📚📖📚</div>
-                                <p class="text-sm font-bold">Pola Buku</p>
-                                <p class="text-xs">Novel-Ensiklopedia</p>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div class="bg-green-100 p-4 rounded-lg mb-4">
-                        <h6 class="font-bold text-green-700 mb-2">🎯 Dalam Misi Perpustakaan:</h6>
-                        <p class="text-green-800">Kita mencari kesamaan antar buku untuk mengelompokkannya. Buku cerita dengan buku cerita, buku sains dengan buku sains!</p>
-                    </div>
-                    
-                    <div class="bg-yellow-100 p-4 rounded-lg">
-                        <p class="text-yellow-800"><strong>💡 Ingat:</strong> Dengan mengenali pola, kita bisa membuat kelompok-kelompok yang rapi dan teratur!</p>
-                    </div>
-                `
-            },
-            3: {
-                title: "🎯 Kekuatan Fokus (Abstraksi)",
-                content: `
-                    <h4 class="text-2xl font-bold text-purple-600 mb-4">Apa itu Abstraksi?</h4>
-                    <p class="text-lg mb-6">Abstraksi adalah memilih informasi yang paling penting saja dan mengabaikan detail yang tidak perlu!</p>
-                    
-                    <div class="bg-purple-50 p-6 rounded-2xl mb-6">
-                        <h5 class="font-bold text-purple-700 mb-4">🎯 Contoh Abstraksi:</h5>
-                        <div class="grid md:grid-cols-2 gap-4">
-                            <div class="bg-white p-4 rounded-lg">
-                                <h6 class="font-bold text-purple-600 mb-2">Menggambar Rumah</h6>
-                                <div class="text-center mb-2">
-                                    <svg width="100" height="80" class="mx-auto">
-                                        <rect x="20" y="40" width="60" height="40" fill="#8B5CF6" stroke="#6D28D9" stroke-width="2"/>
-                                        <polygon points="20,40 50,20 80,40" fill="#DC2626"/>
-                                        <rect x="35" y="55" width="10" height="15" fill="#92400E"/>
-                                        <circle cx="65" cy="55" r="3" fill="#FCD34D"/>
-                                    </svg>
-                                </div>
-                                <p class="text-xs">Tidak perlu detail seperti tekstur dinding, hanya bentuk dasar!</p>
-                            </div>
-                            <div class="bg-white p-4 rounded-lg">
-                                <h6 class="font-bold text-purple-600 mb-2">Peta Jalan</h6>
-                                <div class="text-center mb-2">
-                                    <svg width="100" height="80" class="mx-auto">
-                                        <line x1="10" y1="40" x2="90" y2="40" stroke="#6B7280" stroke-width="3"/>
-                                        <line x1="50" y1="20" x2="50" y2="60" stroke="#6B7280" stroke-width="3"/>
-                                        <circle cx="30" cy="40" r="4" fill="#EF4444"/>
-                                        <circle cx="70" cy="40" r="4" fill="#10B981"/>
-                                    </svg>
-                                </div>
-                                <p class="text-xs">Hanya jalan utama, tidak perlu detail pohon atau bangunan!</p>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div class="bg-purple-100 p-4 rounded-lg mb-4">
-                        <h6 class="font-bold text-purple-700 mb-2">📚 Dalam KTP Buku:</h6>
-                        <p class="text-purple-800">Dari banyak informasi buku, kita hanya ambil: Judul, Kelompok, dan Kode. Tidak perlu warna sampul atau beratnya!</p>
-                    </div>
-                    
-                    <div class="bg-yellow-100 p-4 rounded-lg">
-                        <p class="text-yellow-800"><strong>💡 Ingat:</strong> Fokus pada yang penting membuat kita tidak bingung dan lebih efisien!</p>
-                    </div>
-                `
-            },
-            4: {
-                title: "📜 Kekuatan Membuat Aturan (Algoritma)",
-                content: `
-                    <h4 class="text-2xl font-bold text-orange-600 mb-4">Apa itu Algoritma?</h4>
-                    <p class="text-lg mb-6">Algoritma adalah aturan main atau resep yang berurutan dan jelas, sehingga siapa saja bisa mengikutinya!</p>
-                    
-                    <div class="bg-orange-50 p-6 rounded-2xl mb-6">
-                        <h5 class="font-bold text-orange-700 mb-4">📋 Contoh Algoritma Sehari-hari:</h5>
-                        <div class="grid md:grid-cols-2 gap-4">
-                            <div class="bg-white p-4 rounded-lg">
-                                <h6 class="font-bold text-orange-600 mb-2">🍳 Membuat Telur Dadar</h6>
-                                <ol class="text-sm space-y-1">
-                                    <li>1. Pecahkan 2 telur ke mangkuk</li>
-                                    <li>2. Tambahkan garam secukupnya</li>
-                                    <li>3. Kocok hingga rata</li>
-                                    <li>4. Panaskan minyak di wajan</li>
-                                    <li>5. Tuang adonan telur</li>
-                                    <li>6. Masak hingga matang</li>
-                                </ol>
-                            </div>
-                            <div class="bg-white p-4 rounded-lg">
-                                <h6 class="font-bold text-orange-600 mb-2">🚿 Mandi Pagi</h6>
-                                <ol class="text-sm space-y-1">
-                                    <li>1. Siapkan handuk dan sabun</li>
-                                    <li>2. Nyalakan shower</li>
-                                    <li>3. Atur suhu air</li>
-                                    <li>4. Basahi seluruh tubuh</li>
-                                    <li>5. Pakai sabun dan gosok</li>
-                                    <li>6. Bilas hingga bersih</li>
-                                </ol>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div class="bg-orange-100 p-4 rounded-lg mb-4">
-                        <h6 class="font-bold text-orange-700 mb-2">📚 Ciri-ciri Algoritma yang Baik:</h6>
-                        <ul class="text-orange-800 space-y-1">
-                            <li>✅ <strong>Berurutan:</strong> Ada langkah 1, 2, 3, dst.</li>
-                            <li>✅ <strong>Jelas:</strong> Tidak membingungkan</li>
-                            <li>✅ <strong>Lengkap:</strong> Tidak ada yang terlewat</li>
-                            <li>✅ <strong>Bisa diulang:</strong> Siapa saja bisa mengikuti</li>
-                        </ul>
-                    </div>
-                    
-                    <div class="bg-yellow-100 p-4 rounded-lg">
-                        <p class="text-yellow-800"><strong>💡 Ingat:</strong> Algoritma yang baik membuat pekerjaan jadi mudah dan hasilnya selalu sama!</p>
-                    </div>
-                `
-            }
-        };
+    function hideWarning() {
+      document.body.classList.remove('is-offline');
+      DS.connection.warningShown = false;
+      enableKeys();
+    }
+    DS.connection.hideWarning = hideWarning
 
-        // Navigation functions
-        function showSection(sectionName) {
-            // Hide all sections
-            document.querySelectorAll('.section').forEach(section => {
-                section.classList.add('hidden');
-            });
-            
-            // Show selected section
-            document.getElementById(sectionName).classList.remove('hidden');
-            currentSection = sectionName;
-            
-            // Update nav button styles
-            document.querySelectorAll('.nav-btn').forEach(btn => {
-                btn.classList.remove('ring-2', 'ring-white');
-            });
-            event.target.classList.add('ring-2', 'ring-white');
-        }
+    function showWarning(btn) {
+      document.body.classList.add('is-offline')
+      DS.connection.warningShown = true;
+      updateWarningPosition();
+      disableKeys();
+    }
 
-        // Power detail functions
-        function showPowerDetail(powerNumber) {
-            const modal = document.getElementById('powerModal');
-            const content = document.getElementById('powerContent');
-            const power = powerDetails[powerNumber];
-            
-            content.innerHTML = `
-                <h3 class="text-3xl font-bold mb-6">${power.title}</h3>
-                ${power.content}
-            `;
-            
-            modal.classList.remove('hidden');
-        }
+    function updateWarningPosition() {
+      if (!DS.connection.warningShown) {
+        return;
+      }
 
-        function closePowerModal() {
-            document.getElementById('powerModal').classList.add('hidden');
-        }
+      var isPortrait = document.body.classList.contains('is-portrait');
+      var isMobile = document.body.classList.contains('view-mobile');
+      var warningEl = document.querySelector('.warn-connection-content');
 
-        // Mission functions
-        function nextMissionStep(step) {
-            // Hide current step
-            document.getElementById(`mission${currentMissionStep}`).classList.add('hidden');
-            
-            // Update step indicators
-            document.getElementById(`step${currentMissionStep}`).classList.remove('step-active');
-            document.getElementById(`step${currentMissionStep}`).classList.add('bg-gray-100');
-            
-            // Show next step
-            currentMissionStep = step;
-            document.getElementById(`mission${step}`).classList.remove('hidden');
-            
-            // Update step indicator
-            const stepElement = document.getElementById(`step${step}`);
-            stepElement.classList.add('step-active');
-            stepElement.classList.remove('bg-gray-100');
-            
-            // Initialize step-specific functionality
-            if (step === 2) {
-                initializeDragAndDrop();
-            }
-        }
+      if (isPortrait && isMobile) {
+        var slide = document.querySelector('.primary-slide');
+        var slideRect = slide != null
+          ? slide.getBoundingClientRect()
+          : { top: window.innerHeight, left: 0, width: window.innerWidth };
 
-        function previousMissionStep(step) {
-            // Hide current step
-            document.getElementById(`mission${currentMissionStep}`).classList.add('hidden');
-            
-            // Update step indicators
-            document.getElementById(`step${currentMissionStep}`).classList.remove('step-active');
-            document.getElementById(`step${currentMissionStep}`).classList.add('bg-gray-100');
-            
-            // Show previous step
-            currentMissionStep = step;
-            document.getElementById(`mission${step}`).classList.remove('hidden');
-            
-            // Update step indicator
-            const stepElement = document.getElementById(`step${step}`);
-            stepElement.classList.add('step-active');
-            stepElement.classList.remove('bg-gray-100');
-            
-            // Re-initialize step-specific functionality if needed
-            if (step === 2) {
-                initializeDragAndDrop();
-            }
-        }
+        warningEl.style.top = `${slideRect.top}px`
+        warningEl.style.left = `${slideRect.left + slideRect.width / 2}px`
+      } else {
+        warningEl.style.top = null;
+        warningEl.style.left = null;
+      }
 
-        function initializeDragAndDrop() {
-            const books = document.querySelectorAll('#unsortedBooks .book-item');
-            const dropZones = document.querySelectorAll('.drop-zone');
-            
-            books.forEach(book => {
-                book.addEventListener('dragstart', handleDragStart);
-                book.addEventListener('dragend', handleDragEnd);
-                book.addEventListener('click', handleBookClick);
-                book.draggable = true;
-                book.style.cursor = 'grab';
-            });
-            
-            dropZones.forEach(zone => {
-                zone.addEventListener('dragover', handleDragOver);
-                zone.addEventListener('drop', handleDrop);
-                zone.addEventListener('dragenter', handleDragEnter);
-                zone.addEventListener('dragleave', handleDragLeave);
-                zone.addEventListener('click', handleZoneClick);
-            });
-        }
+      window.requestAnimationFrame(updateWarningPosition);
+    }
 
-        let selectedBook = null;
+    function onDisableKeyDown(e) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+    }
 
-        function handleBookClick(e) {
-            // Remove previous selection
-            document.querySelectorAll('.book-item').forEach(book => {
-                book.classList.remove('ring-4', 'ring-blue-400');
-            });
-            
-            // Select current book
-            e.target.closest('.book-item').classList.add('ring-4', 'ring-blue-400');
-            selectedBook = e.target.closest('.book-item');
-        }
+    function onDisableKeyUp(e) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+    }
 
-        function handleZoneClick(e) {
-            if (selectedBook && !selectedBook.classList.contains('placed')) {
-                const dropZone = e.target.closest('.drop-zone');
-                const bookCategory = selectedBook.dataset.category;
-                const zoneCategory = dropZone.dataset.category;
-                
-                if (bookCategory === zoneCategory) {
-                    // Correct placement
-                    const booksContainer = dropZone.querySelector('.books-container');
-                    const clonedBook = selectedBook.cloneNode(true);
-                    clonedBook.classList.remove('ring-4', 'ring-blue-400');
-                    clonedBook.style.cursor = 'default';
-                    booksContainer.appendChild(clonedBook);
-                    selectedBook.style.display = 'none';
-                    selectedBook.classList.add('placed');
-                    selectedBook = null;
-                    
-                    booksPlaced++;
-                    
-                    // Check if all books are placed
-                    if (booksPlaced >= 6) {
-                        document.getElementById('step2NextBtn').classList.remove('opacity-50', 'cursor-not-allowed');
-                        document.getElementById('step2NextBtn').disabled = false;
-                        
-                        // Show success message
-                        setTimeout(() => {
-                            showCustomAlert('🎉 Hebat! Semua buku sudah dikelompokkan dengan benar!', 'success');
-                        }, 500);
-                    }
-                } else {
-                    // Wrong placement
-                    showCustomAlert('❌ Ups! Buku ini tidak cocok di kelompok ini. Coba lagi!', 'error');
-                    selectedBook.classList.remove('ring-4', 'ring-blue-400');
-                    selectedBook = null;
-                }
-            }
-        }
+    var accStyle = document.createElement('style');
+    var warnDialogEl = document.querySelector('.warn-connection-dialog');
 
-        function handleDragStart(e) {
-            e.dataTransfer.setData('text/plain', e.target.dataset.category);
-            e.target.classList.add('dragging');
-            selectedBook = e.target;
-        }
+    function disableKeys() {
+      if (DS.views && DS.views.nsStack && DS.views.nsStack.length === 1) {
+        DS.views.nsStack[0].tabReachable = false
+        DS.views.nsStack[0].updateTabIndex(true);
+      }
 
-        function handleDragEnd(e) {
-            e.target.classList.remove('dragging');
-        }
+      accStyle.innerHTML = '.acc-shadow-dom { display: none; }';
+      document.body.appendChild(accStyle);
 
-        function handleDragOver(e) {
-            e.preventDefault();
-        }
+      warnDialogEl.parentNode.append(warnDialogEl);
+      warnDialogEl.focus();
+    }
 
-        function handleDragEnter(e) {
-            e.preventDefault();
-            const dropZone = e.target.closest('.drop-zone');
-            if (dropZone) {
-                dropZone.classList.add('drag-over');
-            }
-        }
+    function enableKeys() {
+      accStyle.remove();
+      if (DS.views && DS.views.nsStack && DS.views.nsStack.length === 1 && DS.views.nsStack[0].name === '_frame') {
+        DS.views.nsStack[0].tabReachable = true;
+        DS.views.nsStack[0].updateTabIndex();
+      }
+    }
 
-        function handleDragLeave(e) {
-            const dropZone = e.target.closest('.drop-zone');
-            if (dropZone && !dropZone.contains(e.relatedTarget)) {
-                dropZone.classList.remove('drag-over');
-            }
-        }
+    // these will all be noops if the feature flag isn't set in
+    // the data and `window.globals.features`
+    DS.connection.requiredAsset = requiredAsset;
+    DS.connection.assetLoaded = assetLoaded;
+    DS.connection.assetFailed = assetFailed;
+    DS.connection.stopAssetGroup = stopAssetGroup;
+    DS.connection.startAssetGroup = startAssetGroup;
+  })();
+</script>
 
-        function handleDrop(e) {
-            e.preventDefault();
-            const bookCategory = e.dataTransfer.getData('text/plain');
-            const dropZone = e.target.closest('.drop-zone');
-            const zoneCategory = dropZone.dataset.category;
-            
-            dropZone.classList.remove('drag-over');
-            
-            if (bookCategory === zoneCategory && selectedBook && !selectedBook.classList.contains('placed')) {
-                // Correct placement
-                const booksContainer = dropZone.querySelector('.books-container');
-                const clonedBook = selectedBook.cloneNode(true);
-                clonedBook.classList.remove('dragging', 'ring-4', 'ring-blue-400');
-                clonedBook.style.cursor = 'default';
-                booksContainer.appendChild(clonedBook);
-                selectedBook.style.display = 'none';
-                selectedBook.classList.add('placed');
-                selectedBook = null;
-                
-                booksPlaced++;
-                
-                // Check if all books are placed
-                if (booksPlaced >= 6) {
-                    document.getElementById('step2NextBtn').classList.remove('opacity-50', 'cursor-not-allowed');
-                    document.getElementById('step2NextBtn').disabled = false;
-                    
-                    // Show success message
-                    setTimeout(() => {
-                        showCustomAlert('🎉 Hebat! Semua buku sudah dikelompokkan dengan benar!', 'success');
-                    }, 500);
-                }
-            } else {
-                // Wrong placement
-                showCustomAlert('❌ Ups! Buku ini tidak cocok di kelompok ini. Coba lagi!', 'error');
-            }
-        }
 
-        function checkAbstraction() {
-            const checkboxes = document.querySelectorAll('.info-checkbox');
-            let correct = 0;
-            let total = 0;
-            
-            checkboxes.forEach(checkbox => {
-                const isImportant = checkbox.dataset.important === 'true';
-                const isChecked = checkbox.checked;
-                
-                if (isImportant) {
-                    total++;
-                    if (isChecked) correct++;
-                } else if (isChecked) {
-                    // Penalti untuk memilih yang tidak penting
-                    correct--;
-                }
-            });
-            
-            const resultDiv = document.getElementById('abstractionResult');
-            
-            if (correct >= 3) {
-                resultDiv.innerHTML = '<p class="text-green-600 font-bold">✅ Benar! Kamu sudah memahami abstraksi dengan baik!</p>';
-                abstractionCompleted = true;
-                document.getElementById('step3NextBtn').classList.remove('opacity-50', 'cursor-not-allowed');
-                document.getElementById('step3NextBtn').disabled = false;
-            } else {
-                resultDiv.innerHTML = '<p class="text-red-600 font-bold">❌ Belum tepat. Ingat: pilih hanya informasi yang PENTING untuk KTP Buku!</p>';
-            }
-        }
+  <script>
+    
+    if (window.autoSpider && window.vInterfaceObject) {
+      document.querySelector('.mobile-load-title-overlay').style.display = 'none';
+    }
+  </script>
 
-        function executeStep(stepNumber) {
-            const stepElement = document.querySelector(`[data-step="${stepNumber}"]`);
-            const button = stepElement.querySelector('button');
-            const simulationBook = document.getElementById('simulationBook');
-            const activityLog = document.getElementById('activityLog');
-            
-            // Update step appearance
-            stepElement.classList.remove('bg-gray-100');
-            stepElement.classList.add('bg-green-100');
-            stepElement.querySelector('.w-8').classList.remove('bg-gray-400');
-            stepElement.querySelector('.w-8').classList.add('bg-green-500');
-            
-            // Disable current button
-            button.disabled = true;
-            button.classList.add('bg-gray-400');
-            button.classList.remove('bg-orange-500');
-            
-            // Enable next button
-            if (stepNumber < 6) {
-                const nextStep = document.querySelector(`[data-step="${stepNumber + 1}"]`);
-                const nextButton = nextStep.querySelector('button');
-                nextButton.disabled = false;
-                nextButton.classList.remove('bg-gray-400');
-                nextButton.classList.add('bg-orange-500');
-            }
-            
-            // Update simulation and log
-            const actions = {
-                1: {
-                    book: '<div class="text-6xl mb-2">📖</div><p class="font-bold">Laskar Pelangi</p><p class="text-sm text-gray-600">Buku Cerita</p>',
-                    log: '📖 Mengambil buku "Laskar Pelangi"'
-                },
-                2: {
-                    book: '<div class="text-6xl mb-2">📖</div><p class="font-bold">Laskar Pelangi</p><p class="text-sm text-blue-600">→ Kelompok: CERITA</p>',
-                    log: '🔍 Menentukan kelompok: CERITA'
-                },
-                3: {
-                    book: '<div class="text-6xl mb-2">📖</div><p class="font-bold">Laskar Pelangi</p><p class="text-sm text-orange-600">Kode: CERITA-01</p>',
-                    log: '🏷️ Menulis kode: CERITA-01'
-                },
-                4: {
-                    book: '<div class="text-6xl mb-2">📖</div><p class="font-bold">Laskar Pelangi</p><p class="text-sm text-green-600">✅ Stiker terpasang</p>',
-                    log: '📋 Menempel stiker di punggung buku'
-                },
-                5: {
-                    book: '<div class="text-6xl mb-2">📖</div><p class="font-bold">Laskar Pelangi</p><p class="text-sm text-purple-600">📝 Tercatat di daftar</p>',
-                    log: '📝 Mencatat: CERITA-01 = Laskar Pelangi'
-                },
-                6: {
-                    book: '<div class="text-6xl mb-2">📚</div><p class="font-bold">Tersimpan Rapi!</p><p class="text-sm text-green-600">✅ Di rak CERITA</p>',
-                    log: '📚 Menyimpan di rak BUKU CERITA'
-                }
-            };
-            
-            simulationBook.innerHTML = actions[stepNumber].book;
-            
-            // Add to activity log
-            if (activityLog.querySelector('.text-gray-500')) {
-                activityLog.innerHTML = '';
-            }
-            
-            const logEntry = document.createElement('p');
-            logEntry.className = 'text-sm text-green-600';
-            logEntry.textContent = `${stepNumber}. ${actions[stepNumber].log}`;
-            activityLog.appendChild(logEntry);
-            
-            currentAlgorithmStep = stepNumber;
-            
-            // Enable completion button when all steps are done
-            if (stepNumber === 6) {
-                algorithmCompleted = true;
-                document.getElementById('step4NextBtn').classList.remove('opacity-50', 'cursor-not-allowed');
-                document.getElementById('step4NextBtn').disabled = false;
-            }
-        }
+  
 
-        function completeMission() {
-            document.getElementById('mission4').classList.add('hidden');
-            document.getElementById('missionComplete').classList.remove('hidden');
-        }
-
-        function resetMission() {
-            // Reset all variables
-            currentMissionStep = 1;
-            currentAlgorithmStep = 0;
-            booksPlaced = 0;
-            abstractionCompleted = false;
-            algorithmCompleted = false;
-            
-            // Reset UI
-            document.getElementById('missionComplete').classList.add('hidden');
-            document.getElementById('mission1').classList.remove('hidden');
-            
-            // Reset step indicators
-            for (let i = 1; i <= 4; i++) {
-                const step = document.getElementById(`step${i}`);
-                step.classList.remove('step-active', 'bg-gray-100');
-                if (i === 1) {
-                    step.classList.add('step-active');
-                } else {
-                    step.classList.add('bg-gray-100');
-                }
-            }
-            
-            // Reset drag and drop
-            const unsortedBooks = document.getElementById('unsortedBooks');
-            const originalBooks = [
-                { category: 'cerita', emoji: '📖', title: 'Laskar Pelangi' },
-                { category: 'pengetahuan', emoji: '🔬', title: 'Ensiklopedia Hewan' },
-                { category: 'komik', emoji: '😄', title: 'Doraemon Vol.1' },
-                { category: 'cerita', emoji: '📖', title: 'Harry Potter' },
-                { category: 'pengetahuan', emoji: '🔬', title: 'Tubuh Manusia' },
-                { category: 'komik', emoji: '😄', title: 'Naruto' }
-            ];
-            
-            unsortedBooks.innerHTML = '';
-            originalBooks.forEach(book => {
-                const bookElement = document.createElement('div');
-                bookElement.className = 'book-item bg-white p-3 rounded-lg shadow cursor-pointer';
-                bookElement.dataset.category = book.category;
-                bookElement.innerHTML = `
-                    <div class="text-2xl mb-1">${book.emoji}</div>
-                    <p class="text-xs font-bold">${book.title}</p>
-                `;
-                unsortedBooks.appendChild(bookElement);
-            });
-            
-            // Clear drop zones
-            document.querySelectorAll('.books-container').forEach(container => {
-                container.innerHTML = '';
-            });
-            
-            // Reset buttons
-            document.getElementById('step2NextBtn').classList.add('opacity-50', 'cursor-not-allowed');
-            document.getElementById('step2NextBtn').disabled = true;
-            document.getElementById('step3NextBtn').classList.add('opacity-50', 'cursor-not-allowed');
-            document.getElementById('step3NextBtn').disabled = true;
-            document.getElementById('step4NextBtn').classList.add('opacity-50', 'cursor-not-allowed');
-            document.getElementById('step4NextBtn').disabled = true;
-            
-            // Reset abstraction checkboxes
-            document.querySelectorAll('.info-checkbox').forEach(checkbox => {
-                checkbox.checked = false;
-            });
-            document.getElementById('abstractionResult').innerHTML = '';
-            
-            // Reset algorithm steps
-            document.querySelectorAll('.algorithm-step').forEach((step, index) => {
-                step.classList.remove('bg-green-100');
-                step.classList.add('bg-gray-100');
-                
-                const circle = step.querySelector('.w-8');
-                circle.classList.remove('bg-green-500');
-                circle.classList.add('bg-gray-400');
-                
-                const button = step.querySelector('button');
-                button.disabled = index !== 0;
-                button.classList.remove('bg-green-500');
-                if (index === 0) {
-                    button.classList.add('bg-orange-500');
-                } else {
-                    button.classList.add('bg-gray-400');
-                }
-            });
-            
-            // Reset simulation
-            document.getElementById('simulationBook').innerHTML = `
-                <div class="text-6xl mb-2">📚</div>
-                <p class="font-bold">Klik "Jalankan" untuk memulai!</p>
-            `;
-            document.getElementById('activityLog').innerHTML = '<p class="text-gray-500">Belum ada aktivitas...</p>';
-        }
-
-        // Quiz functions
-        function nextQuestion() {
-            if (currentQuestion < 4) {
-                document.getElementById(`question${currentQuestion}`).classList.add('hidden');
-                currentQuestion++;
-                document.getElementById(`question${currentQuestion}`).classList.remove('hidden');
-                
-                // Update buttons
-                document.getElementById('prevBtn').classList.remove('hidden');
-                
-                if (currentQuestion === 4) {
-                    document.getElementById('nextBtn').classList.add('hidden');
-                    document.getElementById('submitBtn').classList.remove('hidden');
-                }
-            }
-        }
-
-        function previousQuestion() {
-            if (currentQuestion > 1) {
-                document.getElementById(`question${currentQuestion}`).classList.add('hidden');
-                currentQuestion--;
-                document.getElementById(`question${currentQuestion}`).classList.remove('hidden');
-                
-                // Update buttons
-                if (currentQuestion === 1) {
-                    document.getElementById('prevBtn').classList.add('hidden');
-                }
-                
-                if (currentQuestion < 4) {
-                    document.getElementById('nextBtn').classList.remove('hidden');
-                    document.getElementById('submitBtn').classList.add('hidden');
-                }
-            }
-        }
-
-        function submitQuiz() {
-            // Calculate score
-            let score = 0;
-            
-            // Question 1
-            const q1Answer = document.querySelector('input[name="q1"]:checked');
-            if (q1Answer && q1Answer.value === 'b') score += 25;
-            
-            // Question 2
-            const q2Answer = document.querySelector('input[name="q2"]:checked');
-            if (q2Answer && q2Answer.value === 'b') score += 25;
-            
-            // Question 3
-            const q3Answers = document.querySelectorAll('input[name="q3"]:checked');
-            const correctQ3 = ['judul', 'kelompok', 'kode'];
-            let q3Score = 0;
-            q3Answers.forEach(answer => {
-                if (correctQ3.includes(answer.value)) q3Score += 8.33;
-                else q3Score -= 5; // Penalty for wrong answers
-            });
-            score += Math.max(0, Math.min(25, q3Score));
-            
-            // Question 4 - Check order
-            const steps = document.querySelectorAll('.algorithm-item');
-            let correctOrder = true;
-            steps.forEach((step, index) => {
-                if (parseInt(step.dataset.order) !== index + 1) {
-                    correctOrder = false;
-                }
-            });
-            if (correctOrder) score += 25;
-            
-            // Show results
-            document.querySelectorAll('.quiz-question').forEach(q => q.classList.add('hidden'));
-            document.getElementById('quizResult').classList.remove('hidden');
-            document.getElementById('prevBtn').classList.add('hidden');
-            document.getElementById('submitBtn').classList.add('hidden');
-            
-            // Display score and feedback
-            document.getElementById('scoreDisplay').textContent = `Skor Kamu: ${Math.round(score)}/100`;
-            
-            let feedback = '';
-            if (score >= 90) {
-                feedback = '🌟 Luar biasa! Kamu sudah menguasai Berpikir Komputasional dengan sempurna!';
-            } else if (score >= 75) {
-                feedback = '👏 Bagus sekali! Kamu sudah memahami konsep-konsep dasar dengan baik!';
-            } else if (score >= 60) {
-                feedback = '👍 Cukup baik! Masih ada beberapa konsep yang perlu dipelajari lagi.';
-            } else {
-                feedback = '💪 Jangan menyerah! Coba ulangi materi dan kuis lagi untuk pemahaman yang lebih baik.';
-            }
-            
-            document.getElementById('feedback').textContent = feedback;
-        }
-
-        function resetQuiz() {
-            currentQuestion = 1;
-            
-            // Reset all answers
-            document.querySelectorAll('input[type="radio"], input[type="checkbox"]').forEach(input => {
-                input.checked = false;
-            });
-            
-            // Reset question display
-            document.querySelectorAll('.quiz-question').forEach(q => q.classList.add('hidden'));
-            document.getElementById('question1').classList.remove('hidden');
-            document.getElementById('quizResult').classList.add('hidden');
-            
-            // Reset buttons
-            document.getElementById('prevBtn').classList.add('hidden');
-            document.getElementById('nextBtn').classList.remove('hidden');
-            document.getElementById('submitBtn').classList.add('hidden');
-            
-            // Reset sortable steps for question 4
-            const sortableContainer = document.getElementById('sortableSteps');
-            const steps = Array.from(sortableContainer.children);
-            
-            // Shuffle the steps
-            for (let i = steps.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [steps[i], steps[j]] = [steps[j], steps[i]];
-            }
-            
-            // Re-append shuffled steps
-            steps.forEach(step => sortableContainer.appendChild(step));
-        }
-
-        // Initialize drag and drop for sortable algorithm steps
-        function initializeSortable() {
-            const container = document.getElementById('sortableSteps');
-            if (!container) return;
-            
-            let draggedElement = null;
-            
-            // Add event listeners to container
-            container.addEventListener('dragstart', (e) => {
-                if (e.target.classList.contains('algorithm-item')) {
-                    draggedElement = e.target;
-                    e.target.style.opacity = '0.5';
-                    e.target.classList.add('dragging');
-                }
-            });
-            
-            container.addEventListener('dragend', (e) => {
-                if (e.target.classList.contains('algorithm-item')) {
-                    e.target.style.opacity = '';
-                    e.target.classList.remove('dragging');
-                    draggedElement = null;
-                }
-            });
-            
-            container.addEventListener('dragover', (e) => {
-                e.preventDefault();
-                const afterElement = getDragAfterElement(container, e.clientY);
-                if (draggedElement) {
-                    if (afterElement == null) {
-                        container.appendChild(draggedElement);
-                    } else {
-                        container.insertBefore(draggedElement, afterElement);
-                    }
-                }
-            });
-            
-            // Make items draggable and add click functionality for mobile
-            document.querySelectorAll('.algorithm-item').forEach((item, index) => {
-                item.draggable = true;
-                item.style.cursor = 'move';
-                
-                // Add click functionality for mobile/touch devices
-                item.addEventListener('click', () => {
-                    if (item.classList.contains('selected-for-move')) {
-                        item.classList.remove('selected-for-move', 'ring-4', 'ring-blue-400');
-                    } else {
-                        // Remove selection from other items
-                        document.querySelectorAll('.algorithm-item').forEach(otherItem => {
-                            otherItem.classList.remove('selected-for-move', 'ring-4', 'ring-blue-400');
-                        });
-                        // Select current item
-                        item.classList.add('selected-for-move', 'ring-4', 'ring-blue-400');
-                    }
-                });
-            });
-            
-            // Add move up/down buttons for better mobile experience
-            addMoveButtons();
-        }
-        
-        function getDragAfterElement(container, y) {
-            const draggableElements = [...container.querySelectorAll('.algorithm-item:not(.dragging)')];
-            
-            return draggableElements.reduce((closest, child) => {
-                const box = child.getBoundingClientRect();
-                const offset = y - box.top - box.height / 2;
-                
-                if (offset < 0 && offset > closest.offset) {
-                    return { offset: offset, element: child };
-                } else {
-                    return closest;
-                }
-            }, { offset: Number.NEGATIVE_INFINITY }).element;
-        }
-        
-        function addMoveButtons() {
-            const container = document.getElementById('sortableSteps');
-            if (!container) return;
-            
-            // Add instruction for mobile users
-            const instruction = document.createElement('p');
-            instruction.className = 'text-sm text-gray-600 mb-2';
-            instruction.textContent = '💡 Klik item untuk memilih, lalu gunakan tombol ↑↓ atau seret untuk mengurutkan!';
-            container.parentElement.insertBefore(instruction, container);
-            
-            // Add move buttons
-            const buttonContainer = document.createElement('div');
-            buttonContainer.className = 'flex justify-center gap-2 mt-2';
-            buttonContainer.innerHTML = `
-                <button onclick="moveSelectedUp()" class="bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded text-sm">
-                    ↑ Naik
-                </button>
-                <button onclick="moveSelectedDown()" class="bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded text-sm">
-                    ↓ Turun
-                </button>
-            `;
-            container.parentElement.insertBefore(buttonContainer, container.nextSibling);
-        }
-        
-        function moveSelectedUp() {
-            const selected = document.querySelector('.algorithm-item.selected-for-move');
-            if (selected && selected.previousElementSibling) {
-                selected.parentElement.insertBefore(selected, selected.previousElementSibling);
-            }
-        }
-        
-        function moveSelectedDown() {
-            const selected = document.querySelector('.algorithm-item.selected-for-move');
-            if (selected && selected.nextElementSibling) {
-                selected.parentElement.insertBefore(selected.nextElementSibling, selected);
-            }
-        }
-
-        // Initialize everything when page loads
-        document.addEventListener('DOMContentLoaded', function() {
-            // Initialize sortable for quiz question 4
-            initializeSortable();
-            
-            // Close modal when clicking outside
-            document.getElementById('powerModal').addEventListener('click', function(e) {
-                if (e.target === this) {
-                    closePowerModal();
-                }
-            });
-        });
-    </script>
-<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'96b01d77f3f5f460',t:'MTc1NDQ5OTg4NS4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+  <link rel="stylesheet" href="html5/data/css/output.min.css" data-noprefix/>
+</body>
+<script src="html5/lib/scripts/bootstrapper.min.js"></script>
 </html>
